@@ -556,7 +556,7 @@ section { position: relative; }
 .close .ribbon { top: auto; bottom: calc(var(--pb) - 96px); width: 1560px; transform: translateX(-50%); }
 .close__card { position: relative; z-index: 1; padding: clamp(56px, 9vw, 112px) clamp(24px, 6vw, 80px) clamp(170px, 17vw, 216px); border-radius: clamp(32px, 5vw, 56px); text-align: center; --blur: 22px; background-color: var(--glass-thin); }
 .close__face { width: 62px; margin: 0 auto 30px; color: var(--text); }
-.close__face svg { width: 100%; height: auto; aspect-ratio: 402 / 518; }
+.close__face svg { width: 100%; height: auto; aspect-ratio: 414 / 493; }
 .close .lede { max-width: 40ch; margin: 24px auto 0; }
 .close .btn { margin-top: 38px; }
 .close__mail { margin-top: 18px; font-size: 14px; color: var(--text-3); }

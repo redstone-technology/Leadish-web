@@ -62,7 +62,7 @@ body.book { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction
 /* mascot + speech bubble */
 .bk-ask { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; gap: 16px; }
 .bk-face { width: 64px; justify-self: center; color: var(--text); animation: bk-hop .6s var(--spring) both .08s; }
-.bk-face svg { width: 100%; height: auto; aspect-ratio: 402 / 518; }
+.bk-face svg { width: 100%; height: auto; aspect-ratio: 414 / 493; }
 @keyframes bk-hop { 0% { transform: translateY(10px) scale(.92); } 60% { transform: translateY(-4px) scale(1.02); } }
 .bk-bubble { padding: 20px 24px 22px; border-radius: 26px; border-bottom-left-radius: 8px; --blur: 26px; }
 .bk-kicker { margin-bottom: 6px; font-size: 14px; font-weight: 500; color: var(--you); letter-spacing: -.005em; }
