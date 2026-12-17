@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="mist">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you | Leadish</title>
+<meta name="description" content="A short video from Eltayeb at Leadish.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E4E4EC">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* Winner page: the box's QR code opens leadish.app/win?n=Name
+     Same shape as the Convrt gift page: greeting, video, then a glass letter on the green ribbon. */
+  body { background-image: var(--grain-page); }
+  .win { padding: clamp(24px, 6vh, 72px) 0 clamp(40px, 8vh, 90px); overflow-x: clip; }
+  .win__logo { display: inline-flex; padding: 6px 0; margin-bottom: clamp(12px, 3vw, 28px); }
+  .win__logo img { height: 26px; width: auto; }
+  .win__top { display: grid; justify-items: center; max-width: 860px; margin: 0 auto; padding-top: clamp(16px, 4vw, 40px); text-align: center; }
+  .win__kicker { margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+  .win__hi { margin: 0; font-size: clamp(40px, 7vw, 60px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+  .win__hi span { padding: 0 .12em; background: linear-gradient(transparent 12%, rgba(12, 25, 32, .08) 12%, rgba(12, 25, 32, .08) 92%, transparent 92%); }
+  .win__stage { width: 100%; margin: 28px 0 clamp(28px, 5vw, 48px); }
+  .win__video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-m); overflow: hidden; background: #0C1920; box-shadow: 0 24px 60px -24px rgba(12, 25, 32, .45); }
+  .win__video iframe, .win__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .win__ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: rgba(255, 255, 255, .75); font-size: 15px; }
+  .win__play { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--green); color: #fff; }
+  .win__play svg { width: 30px; height: 30px; margin-left: 4px; }
+  .win__cardwrap { position: relative; }
+  .win__ribbon { position: absolute; left: 50%; bottom: -96px; z-index: 0; width: 1560px; max-width: none; overflow: visible; pointer-events: none; transform: translateX(-50%); }
+  .win__ribbon path { fill: none; stroke: var(--green); stroke-linecap: round; stroke-linejoin: round; }
+  .win__ribbon.is-ready path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3.4s cubic-bezier(.5, 0, .1, 1) .25s; }
+  .win__ribbon.is-drawn path { stroke-dashoffset: 0; }
+  .win__card { position: relative; z-index: 1; display: grid; justify-items: center; max-width: 640px; margin: 0 auto; padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(170px, 17vw, 216px); border-radius: var(--r-xl); overflow: hidden; }
+  .win__letter { display: grid; gap: 22px; width: 100%; max-width: 520px; text-align: start; color: var(--text-2); font-size: 19px; font-weight: 500; line-height: 1.6; }
+  .win__letter p { margin: 0; }
+  .win__tag { padding: 0 .15em; border-radius: .3em; background: rgba(32, 184, 120, .14); color: #0B7F4F; }
+  .win__sig { display: grid; gap: 2px; margin-top: 6px !important; color: var(--text); font-size: 22px; font-weight: 700; }
+  .win__sig span { color: var(--text-3); font-size: 14px; font-weight: 400; }
+  .win__btn { margin-top: 34px; }
+  @media (max-width: 900px) { .win__ribbon { width: 1240px; bottom: -74px; } }
+  @media (max-width: 720px) {
+    .win__stage { margin: 22px 0 28px; }
+    .win__video { border-radius: 18px; }
+    .win__btn { width: 100%; }
+    .win__ribbon { width: 1100px; bottom: -6px; }
+    .win__card { padding-bottom: 210px; }
+  }
+</style>
+</head>
+<body>
+<section class="win">
+  <div class="wrap">
+    <a class="win__logo" href="/" aria-label="Leadish"><img src="assets/logo.svg" alt="Leadish"></a>
+
+    <div class="win__top">
+      <p class="win__kicker">You won</p>
+      <h1 class="win__hi"><span id="hi">Hey,</span></h1>
+      <div class="win__stage">
+        <div class="win__video" id="video">
+          <!-- To add the video: replace this placeholder with
+               <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               or <video src="/assets/winners.mp4" controls playsinline preload="metadata"></video> -->
+          <div class="win__ph">
+            <span class="win__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+            <span>Your video goes here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="win__cardwrap">
+      <svg class="win__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600"/></svg>
+      <div class="win__card glass">
+        <div class="win__letter">
+          <!-- The Leadish story goes here, one <p> per paragraph. -->
+          <p><span class="win__tag">[The Leadish story, paragraph 1]</span></p>
+          <p><span class="win__tag">[The Leadish story, paragraph 2]</span></p>
+          <p><span class="win__tag">[The Leadish story, paragraph 3]</span></p>
+          <p class="win__sig">Eltayeb<span>Co-founder of Leadish</span></p>
+        </div>
+        <a class="btn btn--primary win__btn" href="https://play.leadish.app">Play Leadish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // leadish.app/win?n=Sara shows "Hey Sara,". No name shows "Hey,".
+  const n = new URLSearchParams(location.search).get('n')
+  if (n) {
+    const name = n.trim().slice(0, 40)
+    document.getElementById('hi').textContent = 'Hey ' + name + ','
+    document.title = 'For ' + name + ' | Leadish'
+  }
+  const ribbon = document.querySelector('.win__ribbon')
+  if (ribbon && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    ribbon.classList.add('is-ready')
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { ribbon.classList.add('is-drawn'); seen.disconnect() }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+    seen.observe(ribbon)
+  }
+</script>
+</body>
+</html>
