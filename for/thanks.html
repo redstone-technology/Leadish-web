@@ -40,6 +40,7 @@
   .win__card { position: relative; z-index: 1; display: grid; justify-items: center; max-width: 640px; margin: 0 auto; padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(170px, 17vw, 216px); border-radius: var(--r-xl); overflow: hidden; }
   .win__letter { display: grid; gap: 22px; width: 100%; max-width: 520px; text-align: start; color: var(--text-2); font-size: 19px; font-weight: 500; line-height: 1.6; }
   .win__letter p { margin: 0; }
+  .win__story { margin-top: 14px !important; padding-top: 26px; border-top: 1px solid rgba(12, 25, 32, .1); color: var(--text); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .win__tag { padding: 0 .15em; border-radius: .3em; background: rgba(118, 84, 214, .12); color: #5A3DB8; }
   .win__sig { display: grid; gap: 2px; margin-top: 6px !important; color: var(--text); font-size: 22px; font-weight: 700; }
   .win__sig span { color: var(--text-3); font-size: 14px; font-weight: 400; }
@@ -81,6 +82,11 @@
           <!-- The thank-you note goes here, one <p> per paragraph. -->
           <p><span class="win__tag">[Your thank-you note, paragraph 1]</span></p>
           <p><span class="win__tag">[Paragraph 2: where Leadish is now]</span></p>
+          <!-- The Leadish story, one <p> per paragraph. -->
+          <p class="win__story">The Leadish story</p>
+          <p><span class="win__tag">[The Leadish story, paragraph 1]</span></p>
+          <p><span class="win__tag">[The Leadish story, paragraph 2]</span></p>
+          <p><span class="win__tag">[The Leadish story, paragraph 3]</span></p>
           <p class="win__sig">Eltayeb<span>Co-founder of Leadish</span></p>
         </div>
         <a class="btn btn--primary win__btn" href="https://play.leadish.app/demo">Try the demo</a>
