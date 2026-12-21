@@ -55,6 +55,23 @@
   .win__pull--top { padding-bottom: 6px; }
   .win__pull:not(.win__pull--top) { margin: 10px 0 !important; padding-left: 16px; border-left: 3px solid var(--violet); }
   .win__letter b { color: var(--text); font-weight: 700; }
+  .win__join { width: 100%; max-width: 440px; margin-bottom: clamp(32px, 4vw, 44px); }
+  .win__join[hidden], .win__done[hidden], .win__btn[hidden], .win__form[hidden], .win__err[hidden] { display: none; }
+  .win__form { display: grid; gap: 12px; }
+  .win__form h2, .win__done h2 { margin: 0 0 4px; color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -.01em; text-align: center; }
+  .win__form p.win__hint { margin: -2px 0 6px; color: var(--text-3); font-size: 15px; text-align: center; }
+  .win__form input { width: 100%; height: 52px; padding: 0 18px; border: 0; border-radius: 14px; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(12,25,32,.1); color: var(--ink); font: inherit; font-size: 16px; }
+  .win__form input::placeholder { color: var(--text-3); }
+  .win__form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--violet); }
+  .win__form input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #E5484D; }
+  .win__form .btn { width: 100%; margin-top: 4px; }
+  .win__form .btn[disabled] { opacity: .6; pointer-events: none; }
+  .win__err { margin: 0; color: #C93A3F; font-size: 14px; text-align: center; }
+  .win__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .win__done { display: grid; justify-items: center; gap: 6px; padding: 26px 22px; border-radius: 20px; background: rgba(118, 84, 214, .1); text-align: center; }
+  .win__done .win__check { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 6px; border-radius: 50%; background: var(--violet); color: #fff; }
+  .win__done .win__check svg { width: 26px; height: 26px; }
+  .win__done p { margin: 0; color: var(--text-2, #3a4650); font-size: 17px; line-height: 1.5; }
   @media (max-width: 900px) { .win__ribbon { width: 1240px; bottom: -74px; } }
   @media (max-width: 720px) {
     .win__playbtn .win__play { width: 48px; height: 48px; }
@@ -87,6 +104,23 @@
       <svg class="win__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600"/></svg>
       <div class="win__card glass">
         <a class="btn btn--primary win__btn" id="join" href="#join">Join the community</a>
+        <div class="win__join" id="joinbox" hidden>
+          <form class="win__form" id="joinform" novalidate>
+            <h2>Join the community</h2>
+            <p class="win__hint">Sales tips, challenges and first access to what we build next.</p>
+            <input name="name" autocomplete="name" placeholder="Your name" required>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp number" required>
+            <input name="email" type="email" autocomplete="email" placeholder="Email (optional)">
+            <input class="win__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="win__err" id="joinerr" hidden></p>
+            <button class="btn btn--primary" type="submit">Join</button>
+          </form>
+          <div class="win__done" id="joindone" hidden>
+            <span class="win__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2>You're in, <span id="joinname"></span>!</h2>
+            <p>Welcome to the Leadish community. We'll message you on WhatsApp soon.</p>
+          </div>
+        </div>
         <div class="win__letter">
           <p>It started on an all-nighter.</p>
           <p>Sajid and I were meant to be packing for a road trip up north. Instead, I couldn't stop thinking about sales. Everyone says the same thing: just make the calls and you'll get better. But in a market as small as ours, you don't always get a second chance with a lead.</p>
@@ -111,6 +145,35 @@
   const vid = document.getElementById('vid'), box = document.getElementById('video')
   document.getElementById('playbtn').addEventListener('click', () => { vid.controls = true; vid.play() })
   vid.addEventListener('play', () => box.classList.add('is-playing'))
+  // Join the community: the button opens a short form; it saves to /api/join.
+  const joinBtn = document.getElementById('join'), joinBox = document.getElementById('joinbox')
+  const form = document.getElementById('joinform'), err = document.getElementById('joinerr'), opened = { at: 0 }
+  joinBtn.addEventListener('click', (e) => {
+    e.preventDefault(); joinBtn.hidden = true; joinBox.hidden = false; opened.at = Date.now(); form.name.focus()
+  })
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const data = { name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      website: form.website.value, source: 'win', elapsed: Date.now() - opened.at }
+    const bad = []
+    if (!data.name) bad.push('name')
+    const digits = data.phone.replace(/\D/g, '')
+    if (digits.length < 7 || digits.length > 15) bad.push('phone')
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) bad.push('email')
+    ;['name', 'phone', 'email'].forEach((k) => form[k].setAttribute('aria-invalid', bad.includes(k)))
+    if (bad.length) { err.textContent = bad.includes('phone') ? 'Please add your WhatsApp number.' : bad.includes('name') ? 'Please add your name.' : 'That email looks off.'; err.hidden = false; return }
+    err.hidden = true
+    const go = form.querySelector('button'); go.disabled = true; go.textContent = 'Joining…'
+    try {
+      const r = await fetch('/api/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      if (!r.ok) throw new Error(r.status)
+      document.getElementById('joinname').textContent = data.name.split(' ')[0]
+      form.hidden = true; document.getElementById('joindone').hidden = false
+    } catch (x) {
+      go.disabled = false; go.textContent = 'Join'
+      err.textContent = 'Something went wrong. Please try again.'; err.hidden = false
+    }
+  })
   const ribbon = document.querySelector('.win__ribbon')
   if (ribbon && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     ribbon.classList.add('is-ready')
