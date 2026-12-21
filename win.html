@@ -45,12 +45,16 @@
   .win__ribbon.is-ready path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3.4s cubic-bezier(.5, 0, .1, 1) .25s; }
   .win__ribbon.is-drawn path { stroke-dashoffset: 0; }
   .win__card { position: relative; z-index: 1; display: grid; justify-items: center; max-width: 640px; margin: 0 auto; padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px) clamp(170px, 17vw, 216px); border-radius: var(--r-xl); overflow: hidden; }
-  .win__letter { display: grid; gap: 22px; width: 100%; max-width: 520px; text-align: start; color: var(--text-2); font-size: 19px; font-weight: 500; line-height: 1.6; }
+  .win__letter { display: grid; gap: 18px; width: 100%; max-width: 520px; text-align: start; color: var(--text-2); font-size: 19px; font-weight: 500; line-height: 1.6; }
   .win__letter p { margin: 0; }
   .win__tag { padding: 0 .15em; border-radius: .3em; background: rgba(118, 84, 214, .12); color: #5A3DB8; }
   .win__sig { display: grid; gap: 2px; margin-top: 6px !important; color: var(--text); font-size: 22px; font-weight: 700; }
   .win__sig span { color: var(--text-3); font-size: 14px; font-weight: 400; }
-  .win__btn { margin-top: 34px; }
+  .win__btn { margin-bottom: clamp(32px, 4vw, 44px); }
+  .win__pull { color: var(--text); font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+  .win__pull--top { padding-bottom: 6px; }
+  .win__pull:not(.win__pull--top) { margin: 10px 0 !important; padding-left: 16px; border-left: 3px solid var(--violet); }
+  .win__letter b { color: var(--text); font-weight: 700; }
   @media (max-width: 900px) { .win__ribbon { width: 1240px; bottom: -74px; } }
   @media (max-width: 720px) {
     .win__playbtn .win__play { width: 48px; height: 48px; }
@@ -82,14 +86,34 @@
     <div class="win__cardwrap">
       <svg class="win__ribbon" viewBox="0 0 1600 800" aria-hidden="true"><path pathLength="1" stroke-width="74" d="M-900 540 C -600 450, -380 690, -90 640 C 200 590, 380 520, 640 565 S 1000 700, 1240 620 S 1500 480, 1700 550 S 2100 700, 2500 600"/></svg>
       <div class="win__card glass">
+        <a class="btn btn--primary win__btn" id="join" href="#join">Join the community</a>
         <div class="win__letter">
-          <!-- The Leadish story goes here, one <p> per paragraph. -->
-          <p><span class="win__tag">[The Leadish story, paragraph 1]</span></p>
-          <p><span class="win__tag">[The Leadish story, paragraph 2]</span></p>
-          <p><span class="win__tag">[The Leadish story, paragraph 3]</span></p>
-          <p class="win__sig">Eltayeb<span>Co-founder of Leadish</span></p>
+          <p class="win__pull win__pull--top">Athletes practice to play. Salespeople play to practice.</p>
+          <p>It started on an all-nighter.</p>
+          <p>Sajid and I were at my house, supposed to be preparing for a road trip to a beach all the way up north in Qatar. But I couldn&#x27;t stop thinking about sales.</p>
+          <p>Everyone says the same thing: just make the calls, and you&#x27;ll get better with time. But in a market as small as ours, every conversation counts. You don&#x27;t always get a second chance with a lead.</p>
+          <p>As an athlete, I kept coming back to one question: why do we wait until the game to practise?</p>
+          <p>Sajid and I had previously built a voice-agent engine for businesses. So I asked him, &quot;What if we used that same technology to build something people could actually practise selling with?&quot;</p>
+          <p>A few hours and countless ideas later, we had our first version. We even delayed the road trip to finish it.</p>
+          <p>The next day, we showed it to our business professor, Dr. Scott, at UDST. He loved it and began introducing us to other faculty members. That little experiment was starting to look like something real.</p>
+          <p>Then came the coffee shop.</p>
+          <p>We invited someone to try what we&#x27;d built. He sat down, started playing, and didn&#x27;t stop for <b>four hours</b>. He was testing it, challenging it, trying to close the deal. Somewhere along the way, he went from being our first user to wanting to join the journey.</p>
+          <p>Things started moving. New conversations, investors, guidance from UHub, and eventually a meeting with the CEO of Armasite Group. That night, he called to tell me he&#x27;d gone home and spent his own time trying to sell to the AI. He loved it.</p>
+          <p>We were getting our first taste of something important: people weren&#x27;t just interested in the idea. They wanted to experience it.</p>
+          <p>As we explored how to bring it to the market, we realised we didn&#x27;t have to build recognition from scratch. We could partner with people who already had the trust of the industry. That thinking brought us to Trifid, who believed in what we were building and wanted to be part of it.</p>
+          <p>And through all these conversations, we kept hearing the same thing: finding good closers is hard.</p>
+          <p>That&#x27;s when the original idea became something bigger.</p>
+          <p class="win__pull">Athletes practice to play. Salespeople play to practice.</p>
+          <p>We want to change that.</p>
+          <p>We believe people shouldn&#x27;t have to learn the craft of selling at the expense of real customers. They deserve a place to make mistakes, face difficult conversations, handle objections, lose, try again, and get better.</p>
+          <p>That&#x27;s what Leadish is about. Not another course telling you what to say, but a place to practise until you know what to do.</p>
+          <p>And we want to take it beyond a product. We want competitions, a community, and a culture of people who challenge each other to become exceptional at what they do.</p>
+          <p>We&#x27;re preparing for Web Summit Qatar, working on things we&#x27;re incredibly excited to share, and writing the next chapter as we go.</p>
+          <p>We&#x27;d love for you to be part of it.</p>
+          <p>This little gift is just the beginning.</p>
+          <p>Until the next round.</p>
+          <p class="win__sig">Eltayeb &amp; Sajid<span>Leadish</span></p>
         </div>
-        <a class="btn btn--primary win__btn" href="https://play.leadish.app">Play Leadish</a>
       </div>
     </div>
   </div>
