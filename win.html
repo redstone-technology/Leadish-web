@@ -31,6 +31,13 @@
   .win__video iframe, .win__video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .win__ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: rgba(255, 255, 255, .75); font-size: 15px; }
   .win__play { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--violet); color: #fff; }
+  .win__playbtn { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; gap: 14px; padding: clamp(16px, 3vw, 28px); border: 0; background: linear-gradient(to top, rgba(12, 25, 32, .55), transparent 42%); color: #fff; font: 600 17px/1 var(--font); cursor: pointer; transition: opacity .25s ease; }
+  .win__playbtn .win__play { width: 60px; height: 60px; box-shadow: 0 10px 26px -8px rgba(118, 84, 214, .8); transition: transform .2s ease; }
+  .win__playbtn .win__play svg { width: 24px; height: 24px; }
+  .win__playbtn:hover .win__play { transform: scale(1.06); }
+  .win__playlabel { padding-bottom: 20px; }
+  .win__playlabel span { opacity: .7; font-weight: 400; }
+  .win__video.is-playing .win__playbtn { opacity: 0; pointer-events: none; }
   .win__play svg { width: 30px; height: 30px; margin-left: 4px; }
   .win__cardwrap { position: relative; }
   .win__ribbon { position: absolute; left: 50%; bottom: -96px; z-index: 0; width: 1560px; max-width: none; overflow: visible; pointer-events: none; transform: translateX(-50%); }
@@ -46,6 +53,9 @@
   .win__btn { margin-top: 34px; }
   @media (max-width: 900px) { .win__ribbon { width: 1240px; bottom: -74px; } }
   @media (max-width: 720px) {
+    .win__playbtn .win__play { width: 48px; height: 48px; }
+    .win__playbtn { font-size: 15px; }
+    .win__playlabel { padding-bottom: 15px; }
     .win__stage { margin: 22px 0 28px; }
     .win__video { border-radius: 18px; }
     .win__btn { width: 100%; }
@@ -63,7 +73,8 @@
       <h1 class="win__hi">Congratulat<span class="win__i">ı</span>ons<svg class="win__strokes" viewBox="2240 15 285 340" aria-hidden="true"><path fill="#7654D6" fill-rule="evenodd" d="M 2418 20.6 C 2416.6 20.8,2412.9 21.7,2409.8 22.6 C 2404.4 24.1,2402.5 25.4,2389.7 35.7 C 2386.8 38.1,2382.3 41.7,2379.8 43.7 C 2362.6 57.4,2359.2 60.1,2357 62.0 C 2355.6 63.1,2347.7 69.5,2339.5 76.2 C 2331.2 82.9,2323.6 89.1,2322.5 90.1 C 2321.4 91.1,2317.2 94.5,2313.3 97.6 C 2309.3 100.8,2298.3 109.8,2288.8 117.5 C 2279.3 125.2,2268.2 134.2,2264.0 137.5 C 2254.9 144.8,2253.2 147.2,2250.8 156.4 C 2248.5 165.2,2248.5 168.4,2250.7 177.7 C 2252.1 183.8,2253.1 185.9,2257.1 190.3 C 2266.8 201.2,2281.5 205.5,2294.2 201.1 C 2299.9 199.1,2310.2 191.8,2326.8 178 C 2331.1 174.4,2336.8 169.8,2339.5 167.7 C 2342.2 165.6,2346.7 162.1,2349.5 160.0 C 2352.2 157.8,2358.1 153.2,2362.5 149.8 C 2366.9 146.4,2372.3 142.0,2374.6 140.0 C 2376.9 138.1,2380.7 135.0,2383.1 133.3 C 2385.5 131.5,2389.5 128.3,2392 126.0 C 2394.4 123.8,2398.9 120.3,2402 118.2 C 2405.0 116.2,2409.7 112.4,2412.5 109.8 C 2417.7 104.9,2426.1 98.1,2432.0 94.0 C 2438.3 89.6,2450.0 78.5,2452.8 74.3 C 2454.4 72.0,2456.4 66.7,2457.4 62.5 C 2459.1 55.4,2459.1 54.5,2457.6 48.5 C 2454.6 36.8,2445.5 26.2,2435.6 23.1 C 2429.0 21.0,2422.0 20.0,2418 20.6 M 2473.5 138.1 C 2470.7 139.2,2466.4 141,2464 141.9 C 2453.4 146.2,2446.3 149.3,2444.5 150.6 C 2443.4 151.3,2441.8 152.0,2441.0 152.0 C 2440.1 152.0,2438.3 152.6,2436.8 153.3 C 2435.3 154.1,2432.4 155.3,2430.3 156.0 C 2428.2 156.7,2423.1 158.8,2419 160.7 C 2410.2 164.7,2409.1 165.2,2394.5 171.5 C 2388.4 174.0,2379 178.2,2373.5 180.7 C 2368 183.1,2362.1 185.8,2360.5 186.5 C 2352.8 189.7,2351.2 190.7,2347.4 194.5 C 2345.2 196.7,2341.9 201.4,2340.1 204.9 C 2337.4 210.4,2337 212.3,2337 218.9 C 2337 227.1,2338.9 234.4,2342.3 239.5 C 2344.5 242.7,2350.0 247.8,2351.3 247.9 C 2351.8 247.9,2353.3 248.8,2354.8 249.8 C 2356.3 250.8,2360.3 252.4,2363.8 253.4 C 2369.8 255.0,2370.6 255.0,2377.8 253.4 C 2382.0 252.5,2386.6 251.1,2388.0 250.4 C 2389.4 249.7,2393.5 248.1,2397.0 247.0 C 2400.5 245.8,2412.0 241.1,2422.5 236.5 C 2432.9 232.0,2444.2 227.3,2447.5 226.1 C 2450.8 224.8,2455.3 223.0,2457.5 222.0 C 2459.7 221.1,2463.9 219.2,2467 218.0 C 2477.0 213.8,2481.4 211.9,2485 210.0 C 2486.9 209.0,2490.0 207.9,2492 207.5 C 2498.0 206.2,2506.9 200.8,2510.8 196.0 C 2519.0 186.1,2519.5 184.7,2519.5 171.5 C 2519.5 160.9,2519.2 158.9,2517.2 155.3 C 2508.9 139.8,2488.7 131.8,2473.5 138.1 M 2371 277.3 C 2363.3 279.5,2358.8 282.2,2353.7 287.4 C 2347.7 293.6,2343.5 305.3,2344.3 313.5 C 2345.0 320.6,2348.8 328.6,2354.5 334.7 C 2358.6 339.1,2360.7 340.5,2366.5 342.4 C 2372.9 344.5,2376.2 344.8,2406.5 345.9 C 2424.6 346.5,2448.9 347.5,2460.5 348.0 C 2476.0 348.8,2483.0 348.7,2487.0 347.9 C 2503.3 344.4,2515 329.7,2515 312.6 C 2515 306.2,2514.5 304.3,2511.5 298.3 C 2505.6 286.6,2497.3 280.7,2483.9 279.0 C 2479.8 278.5,2461.4 277.8,2443 277.5 C 2424.5 277.2,2401.8 276.7,2392.5 276.4 C 2380.1 276.1,2374.2 276.3,2371 277.3"/></svg></h1>
       <div class="win__stage">
         <div class="win__video" id="video">
-          <video src="assets/winners.mp4" poster="assets/winners-poster.jpg" controls playsinline preload="metadata"></video>
+          <video id="vid" src="assets/winners.mp4" poster="assets/winners-poster.jpg" playsinline preload="metadata"></video>
+          <button class="win__playbtn" id="playbtn" type="button" aria-label="Play the video"><span class="win__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="win__playlabel">Watch <span>· 0:24</span></span></button>
         </div>
       </div>
     </div>
@@ -85,6 +96,10 @@
 </section>
 
 <script>
+  // Clean cover with one big play button; the browser's controls appear only once the video plays.
+  const vid = document.getElementById('vid'), box = document.getElementById('video')
+  document.getElementById('playbtn').addEventListener('click', () => { vid.controls = true; vid.play() })
+  vid.addEventListener('play', () => box.classList.add('is-playing'))
   const ribbon = document.querySelector('.win__ribbon')
   if (ribbon && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     ribbon.classList.add('is-ready')
