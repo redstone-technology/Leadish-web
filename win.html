@@ -68,10 +68,30 @@
   .win__form .btn[disabled] { opacity: .6; pointer-events: none; }
   .win__err { margin: 0; color: #C93A3F; font-size: 14px; text-align: center; }
   .win__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .win__done { display: grid; justify-items: center; gap: 6px; padding: 26px 22px; border-radius: 20px; background: rgba(118, 84, 214, .1); text-align: center; }
-  .win__done .win__check { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 6px; border-radius: 50%; background: var(--violet); color: #fff; }
-  .win__done .win__check svg { width: 26px; height: 26px; }
-  .win__done p { margin: 0; color: var(--text-2, #3a4650); font-size: 17px; line-height: 1.5; }
+  .win__done { display: grid; justify-items: center; gap: 22px; position: relative; padding: 6px 0 4px; }
+  .win__done h2 { margin: 0; font-family: "Quicksand", var(--font); font-size: clamp(38px, 8vw, 52px); font-weight: 700; line-height: 1; color: var(--ink); -webkit-text-stroke: .035em var(--ink); paint-order: stroke fill; }
+  .win__done h2 .win__i::after { top: .23em; }
+  .mcard-wrap { position: relative; width: 100%; max-width: 380px; perspective: 900px; }
+  .mcard { position: relative; aspect-ratio: 1.586; border-radius: 22px; overflow: hidden; background: #0C1920; color: #fff; box-shadow: 0 28px 50px -22px rgba(12,25,32,.65), inset 0 0 0 1px rgba(255,255,255,.08); transform-style: preserve-3d; transition: transform .25s ease-out; }
+  .mcard::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 100% 0%, rgba(118,84,214,.75), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(32,184,120,.45), transparent 60%); }
+  .mcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 45%, transparent 60%); transform: translateX(-100%); }
+  .is-shown .mcard::after { animation: mshine 1.4s .9s ease-out both; }
+  .mcard__big { position: absolute; right: -16%; bottom: -42%; width: 62%; opacity: .4; }
+  .mcard__mark { position: absolute; left: 22px; top: 20px; width: 40px; height: 40px; }
+  .mcard__live { position: absolute; right: 22px; top: 26px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(32,184,120,.6); animation: mpulse 2s infinite; }
+  .mcard__name { position: absolute; left: 22px; right: 22px; bottom: 44px; margin: 0; overflow: hidden; font-family: "Quicksand", var(--font); font-size: clamp(28px, 7vw, 36px); font-weight: 700; line-height: 1.1; text-transform: capitalize; white-space: nowrap; text-overflow: ellipsis; -webkit-text-stroke: .03em #fff; paint-order: stroke fill; }
+  .mcard__tag { position: absolute; left: 22px; bottom: 22px; color: rgba(255,255,255,.55); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+  .is-shown .mcard { animation: mdrop .9s cubic-bezier(.2,.9,.25,1.15) both; }
+  .is-shown h2 { animation: mup .6s ease-out both; }
+  .conf { position: absolute; left: 50%; top: 55%; width: 0; height: 0; pointer-events: none; }
+  .conf i { position: absolute; width: 9px; height: 16px; border-radius: 3px; opacity: 0; }
+  .is-shown .conf i { animation: mburst 1.3s cubic-bezier(.15,.7,.3,1) both; }
+  @keyframes mdrop { 0% { opacity: 0; transform: translateY(-40px) rotateX(55deg) rotateZ(-6deg) scale(.85); } 100% { opacity: 1; transform: none; } }
+  @keyframes mup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes mshine { to { transform: translateX(100%); } }
+  @keyframes mpulse { 70% { box-shadow: 0 0 0 10px rgba(32,184,120,0); } 100% { box-shadow: 0 0 0 0 rgba(32,184,120,0); } }
+  @keyframes mburst { 0% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+  @media (prefers-reduced-motion: reduce) { .is-shown .mcard, .is-shown h2, .is-shown .conf i, .is-shown .mcard::after, .mcard__live { animation: none; } }
   @media (max-width: 900px) { .win__ribbon { width: 1240px; bottom: -74px; } }
   @media (max-width: 720px) {
     .win__playbtn .win__play { width: 48px; height: 48px; }
@@ -91,7 +111,7 @@
     <a class="win__logo" href="/" aria-label="Leadish"><img src="assets/logo.svg" alt="Leadish"></a>
 
     <div class="win__top">
-      <h1 class="win__hi">Congratulat<span class="win__i">ı</span>ons<svg class="win__strokes" viewBox="2240 15 285 340" aria-hidden="true"><path fill="#7654D6" fill-rule="evenodd" d="M 2418 20.6 C 2416.6 20.8,2412.9 21.7,2409.8 22.6 C 2404.4 24.1,2402.5 25.4,2389.7 35.7 C 2386.8 38.1,2382.3 41.7,2379.8 43.7 C 2362.6 57.4,2359.2 60.1,2357 62.0 C 2355.6 63.1,2347.7 69.5,2339.5 76.2 C 2331.2 82.9,2323.6 89.1,2322.5 90.1 C 2321.4 91.1,2317.2 94.5,2313.3 97.6 C 2309.3 100.8,2298.3 109.8,2288.8 117.5 C 2279.3 125.2,2268.2 134.2,2264.0 137.5 C 2254.9 144.8,2253.2 147.2,2250.8 156.4 C 2248.5 165.2,2248.5 168.4,2250.7 177.7 C 2252.1 183.8,2253.1 185.9,2257.1 190.3 C 2266.8 201.2,2281.5 205.5,2294.2 201.1 C 2299.9 199.1,2310.2 191.8,2326.8 178 C 2331.1 174.4,2336.8 169.8,2339.5 167.7 C 2342.2 165.6,2346.7 162.1,2349.5 160.0 C 2352.2 157.8,2358.1 153.2,2362.5 149.8 C 2366.9 146.4,2372.3 142.0,2374.6 140.0 C 2376.9 138.1,2380.7 135.0,2383.1 133.3 C 2385.5 131.5,2389.5 128.3,2392 126.0 C 2394.4 123.8,2398.9 120.3,2402 118.2 C 2405.0 116.2,2409.7 112.4,2412.5 109.8 C 2417.7 104.9,2426.1 98.1,2432.0 94.0 C 2438.3 89.6,2450.0 78.5,2452.8 74.3 C 2454.4 72.0,2456.4 66.7,2457.4 62.5 C 2459.1 55.4,2459.1 54.5,2457.6 48.5 C 2454.6 36.8,2445.5 26.2,2435.6 23.1 C 2429.0 21.0,2422.0 20.0,2418 20.6 M 2473.5 138.1 C 2470.7 139.2,2466.4 141,2464 141.9 C 2453.4 146.2,2446.3 149.3,2444.5 150.6 C 2443.4 151.3,2441.8 152.0,2441.0 152.0 C 2440.1 152.0,2438.3 152.6,2436.8 153.3 C 2435.3 154.1,2432.4 155.3,2430.3 156.0 C 2428.2 156.7,2423.1 158.8,2419 160.7 C 2410.2 164.7,2409.1 165.2,2394.5 171.5 C 2388.4 174.0,2379 178.2,2373.5 180.7 C 2368 183.1,2362.1 185.8,2360.5 186.5 C 2352.8 189.7,2351.2 190.7,2347.4 194.5 C 2345.2 196.7,2341.9 201.4,2340.1 204.9 C 2337.4 210.4,2337 212.3,2337 218.9 C 2337 227.1,2338.9 234.4,2342.3 239.5 C 2344.5 242.7,2350.0 247.8,2351.3 247.9 C 2351.8 247.9,2353.3 248.8,2354.8 249.8 C 2356.3 250.8,2360.3 252.4,2363.8 253.4 C 2369.8 255.0,2370.6 255.0,2377.8 253.4 C 2382.0 252.5,2386.6 251.1,2388.0 250.4 C 2389.4 249.7,2393.5 248.1,2397.0 247.0 C 2400.5 245.8,2412.0 241.1,2422.5 236.5 C 2432.9 232.0,2444.2 227.3,2447.5 226.1 C 2450.8 224.8,2455.3 223.0,2457.5 222.0 C 2459.7 221.1,2463.9 219.2,2467 218.0 C 2477.0 213.8,2481.4 211.9,2485 210.0 C 2486.9 209.0,2490.0 207.9,2492 207.5 C 2498.0 206.2,2506.9 200.8,2510.8 196.0 C 2519.0 186.1,2519.5 184.7,2519.5 171.5 C 2519.5 160.9,2519.2 158.9,2517.2 155.3 C 2508.9 139.8,2488.7 131.8,2473.5 138.1 M 2371 277.3 C 2363.3 279.5,2358.8 282.2,2353.7 287.4 C 2347.7 293.6,2343.5 305.3,2344.3 313.5 C 2345.0 320.6,2348.8 328.6,2354.5 334.7 C 2358.6 339.1,2360.7 340.5,2366.5 342.4 C 2372.9 344.5,2376.2 344.8,2406.5 345.9 C 2424.6 346.5,2448.9 347.5,2460.5 348.0 C 2476.0 348.8,2483.0 348.7,2487.0 347.9 C 2503.3 344.4,2515 329.7,2515 312.6 C 2515 306.2,2514.5 304.3,2511.5 298.3 C 2505.6 286.6,2497.3 280.7,2483.9 279.0 C 2479.8 278.5,2461.4 277.8,2443 277.5 C 2424.5 277.2,2401.8 276.7,2392.5 276.4 C 2380.1 276.1,2374.2 276.3,2371 277.3"/></svg></h1>
+      <h1 class="win__hi">Congratulat<span class="win__i">ı</span>ons<svg class="win__strokes" viewBox="2240 15 285 340" aria-hidden="true"><path id="strokes" fill="#7654D6" fill-rule="evenodd" d="M 2418 20.6 C 2416.6 20.8,2412.9 21.7,2409.8 22.6 C 2404.4 24.1,2402.5 25.4,2389.7 35.7 C 2386.8 38.1,2382.3 41.7,2379.8 43.7 C 2362.6 57.4,2359.2 60.1,2357 62.0 C 2355.6 63.1,2347.7 69.5,2339.5 76.2 C 2331.2 82.9,2323.6 89.1,2322.5 90.1 C 2321.4 91.1,2317.2 94.5,2313.3 97.6 C 2309.3 100.8,2298.3 109.8,2288.8 117.5 C 2279.3 125.2,2268.2 134.2,2264.0 137.5 C 2254.9 144.8,2253.2 147.2,2250.8 156.4 C 2248.5 165.2,2248.5 168.4,2250.7 177.7 C 2252.1 183.8,2253.1 185.9,2257.1 190.3 C 2266.8 201.2,2281.5 205.5,2294.2 201.1 C 2299.9 199.1,2310.2 191.8,2326.8 178 C 2331.1 174.4,2336.8 169.8,2339.5 167.7 C 2342.2 165.6,2346.7 162.1,2349.5 160.0 C 2352.2 157.8,2358.1 153.2,2362.5 149.8 C 2366.9 146.4,2372.3 142.0,2374.6 140.0 C 2376.9 138.1,2380.7 135.0,2383.1 133.3 C 2385.5 131.5,2389.5 128.3,2392 126.0 C 2394.4 123.8,2398.9 120.3,2402 118.2 C 2405.0 116.2,2409.7 112.4,2412.5 109.8 C 2417.7 104.9,2426.1 98.1,2432.0 94.0 C 2438.3 89.6,2450.0 78.5,2452.8 74.3 C 2454.4 72.0,2456.4 66.7,2457.4 62.5 C 2459.1 55.4,2459.1 54.5,2457.6 48.5 C 2454.6 36.8,2445.5 26.2,2435.6 23.1 C 2429.0 21.0,2422.0 20.0,2418 20.6 M 2473.5 138.1 C 2470.7 139.2,2466.4 141,2464 141.9 C 2453.4 146.2,2446.3 149.3,2444.5 150.6 C 2443.4 151.3,2441.8 152.0,2441.0 152.0 C 2440.1 152.0,2438.3 152.6,2436.8 153.3 C 2435.3 154.1,2432.4 155.3,2430.3 156.0 C 2428.2 156.7,2423.1 158.8,2419 160.7 C 2410.2 164.7,2409.1 165.2,2394.5 171.5 C 2388.4 174.0,2379 178.2,2373.5 180.7 C 2368 183.1,2362.1 185.8,2360.5 186.5 C 2352.8 189.7,2351.2 190.7,2347.4 194.5 C 2345.2 196.7,2341.9 201.4,2340.1 204.9 C 2337.4 210.4,2337 212.3,2337 218.9 C 2337 227.1,2338.9 234.4,2342.3 239.5 C 2344.5 242.7,2350.0 247.8,2351.3 247.9 C 2351.8 247.9,2353.3 248.8,2354.8 249.8 C 2356.3 250.8,2360.3 252.4,2363.8 253.4 C 2369.8 255.0,2370.6 255.0,2377.8 253.4 C 2382.0 252.5,2386.6 251.1,2388.0 250.4 C 2389.4 249.7,2393.5 248.1,2397.0 247.0 C 2400.5 245.8,2412.0 241.1,2422.5 236.5 C 2432.9 232.0,2444.2 227.3,2447.5 226.1 C 2450.8 224.8,2455.3 223.0,2457.5 222.0 C 2459.7 221.1,2463.9 219.2,2467 218.0 C 2477.0 213.8,2481.4 211.9,2485 210.0 C 2486.9 209.0,2490.0 207.9,2492 207.5 C 2498.0 206.2,2506.9 200.8,2510.8 196.0 C 2519.0 186.1,2519.5 184.7,2519.5 171.5 C 2519.5 160.9,2519.2 158.9,2517.2 155.3 C 2508.9 139.8,2488.7 131.8,2473.5 138.1 M 2371 277.3 C 2363.3 279.5,2358.8 282.2,2353.7 287.4 C 2347.7 293.6,2343.5 305.3,2344.3 313.5 C 2345.0 320.6,2348.8 328.6,2354.5 334.7 C 2358.6 339.1,2360.7 340.5,2366.5 342.4 C 2372.9 344.5,2376.2 344.8,2406.5 345.9 C 2424.6 346.5,2448.9 347.5,2460.5 348.0 C 2476.0 348.8,2483.0 348.7,2487.0 347.9 C 2503.3 344.4,2515 329.7,2515 312.6 C 2515 306.2,2514.5 304.3,2511.5 298.3 C 2505.6 286.6,2497.3 280.7,2483.9 279.0 C 2479.8 278.5,2461.4 277.8,2443 277.5 C 2424.5 277.2,2401.8 276.7,2392.5 276.4 C 2380.1 276.1,2374.2 276.3,2371 277.3"/></svg></h1>
       <div class="win__stage">
         <div class="win__video" id="video">
           <video id="vid" src="assets/winners.mp4" poster="assets/winners-poster.jpg" playsinline preload="metadata"></video>
@@ -116,9 +136,17 @@
             <button class="btn btn--primary" type="submit">Join</button>
           </form>
           <div class="win__done" id="joindone" hidden>
-            <span class="win__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            <h2>You're in, <span id="joinname"></span>!</h2>
-            <p>Welcome to the Leadish community. We'll message you on WhatsApp soon.</p>
+            <h2>You're <span class="win__i">ı</span>n</h2>
+            <div class="mcard-wrap">
+              <div class="conf" id="conf" aria-hidden="true"></div>
+              <div class="mcard" id="mcard">
+                <svg class="mcard__big" viewBox="2240 15 285 340" aria-hidden="true"><use href="#strokes"/></svg>
+                <svg class="mcard__mark" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(5.55 0.68) scale(0.08477)"><path fill="#FFFFFF" fill-rule="evenodd" d="M 179.8 143.9 C 177.3 144.4,173.3 146.0,170.8 147.5 C 165.8 150.7,156 160.4,156 162.3 C 156 162.9,155.1 165.1,154.0 167.1 C 152.9 169.1,151.6 174.3,151.1 178.6 C 150.6 182.9,149.4 192.3,148.6 199.5 C 147.7 206.6,146.3 217.2,145.5 223 C 144.7 228.7,143.8 237.3,143.4 242 C 143.1 246.6,142.2 254.7,141.5 260 C 140.7 265.2,139.8 273.3,139.5 278 C 138.6 290.1,135.0 326.2,134.5 328 C 134.2 328.8,133.5 335.5,132.9 343 C 132.4 350.4,131.2 361.2,130.5 367 C 129.7 372.7,128.8 382.6,128.4 389 C 128.1 395.3,127.1 405.4,126.4 411.4 C 125.5 418.1,125.0 431.3,125.0 445.4 C 125.0 465.2,125.3 470.4,127.4 482.5 C 133.3 516.3,142.9 536.7,163 558.2 C 172.0 567.9,194.0 584,198.2 584 C 198.7 584,202.5 585.6,206.7 587.5 C 210.9 589.5,216.6 591.5,219.4 592.0 C 222.2 592.5,226.5 593.7,229 594.6 C 232.8 596.1,237.2 596.4,260 596.4 C 288.1 596.4,294 595.6,311.5 589.9 C 314.8 588.8,318.3 588,319.3 588 C 320.3 588,323.2 587.1,325.8 586.1 C 328.3 585.1,333.2 583.2,336.5 581.9 C 346.5 578.1,364.0 569.4,372.4 564.0 C 384.8 556.1,387.8 552.6,393.3 539.7 C 394.3 537.4,395 533.1,395 529.1 C 395 508.6,379.6 492.0,359.1 490.3 C 350.1 489.5,345.7 490.7,330.7 497.8 C 324.0 501.1,312.8 505.6,306 507.8 C 299.1 510.1,291.2 512.7,288.5 513.7 C 284.7 515.0,279.2 515.5,266.6 515.8 C 251.0 516.1,249.3 515.9,243.6 513.8 C 233.6 510.1,227.4 505.6,221.6 497.7 C 216.0 489.8,212.6 483.0,210.9 476 C 210.3 473.5,209.3 469.4,208.7 467 C 207.3 461.2,207.4 417.4,208.8 406 C 209.4 401.3,210.6 388.0,211.5 376.5 C 212.3 365.0,213.2 355.3,213.5 354.9 C 213.7 354.5,214.6 346.6,215.4 337.3 C 216.3 328.0,217.4 318.0,217.9 315 C 218.4 311.9,219.1 305,219.4 299.5 C 219.8 294,220.7 285.9,221.5 281.5 C 222.3 277.1,223.4 266.0,224.0 257 C 224.5 247.9,225.6 235.5,226.4 229.5 C 227.2 223.4,228.1 214.6,228.5 210 C 228.8 205.3,229.8 197.7,230.5 193.1 C 232.4 181.8,232.3 178.0,229.8 170.7 C 226.5 161.0,222.4 154.5,217.7 151.4 C 207.5 144.6,205.0 143.7,194.5 143.4 C 189 143.2,182.4 143.4,179.8 143.9"/><path fill="#9B7BF0" fill-rule="evenodd" transform="translate(-1164.7 150.8) scale(.66)" d="M 2418 20.6 C 2416.6 20.8,2412.9 21.7,2409.8 22.6 C 2404.4 24.1,2402.5 25.4,2389.7 35.7 C 2386.8 38.1,2382.3 41.7,2379.8 43.7 C 2362.6 57.4,2359.2 60.1,2357 62.0 C 2355.6 63.1,2347.7 69.5,2339.5 76.2 C 2331.2 82.9,2323.6 89.1,2322.5 90.1 C 2321.4 91.1,2317.2 94.5,2313.3 97.6 C 2309.3 100.8,2298.3 109.8,2288.8 117.5 C 2279.3 125.2,2268.2 134.2,2264.0 137.5 C 2254.9 144.8,2253.2 147.2,2250.8 156.4 C 2248.5 165.2,2248.5 168.4,2250.7 177.7 C 2252.1 183.8,2253.1 185.9,2257.1 190.3 C 2266.8 201.2,2281.5 205.5,2294.2 201.1 C 2299.9 199.1,2310.2 191.8,2326.8 178 C 2331.1 174.4,2336.8 169.8,2339.5 167.7 C 2342.2 165.6,2346.7 162.1,2349.5 160.0 C 2352.2 157.8,2358.1 153.2,2362.5 149.8 C 2366.9 146.4,2372.3 142.0,2374.6 140.0 C 2376.9 138.1,2380.7 135.0,2383.1 133.3 C 2385.5 131.5,2389.5 128.3,2392 126.0 C 2394.4 123.8,2398.9 120.3,2402 118.2 C 2405.0 116.2,2409.7 112.4,2412.5 109.8 C 2417.7 104.9,2426.1 98.1,2432.0 94.0 C 2438.3 89.6,2450.0 78.5,2452.8 74.3 C 2454.4 72.0,2456.4 66.7,2457.4 62.5 C 2459.1 55.4,2459.1 54.5,2457.6 48.5 C 2454.6 36.8,2445.5 26.2,2435.6 23.1 C 2429.0 21.0,2422.0 20.0,2418 20.6 M 2473.5 138.1 C 2470.7 139.2,2466.4 141,2464 141.9 C 2453.4 146.2,2446.3 149.3,2444.5 150.6 C 2443.4 151.3,2441.8 152.0,2441.0 152.0 C 2440.1 152.0,2438.3 152.6,2436.8 153.3 C 2435.3 154.1,2432.4 155.3,2430.3 156.0 C 2428.2 156.7,2423.1 158.8,2419 160.7 C 2410.2 164.7,2409.1 165.2,2394.5 171.5 C 2388.4 174.0,2379 178.2,2373.5 180.7 C 2368 183.1,2362.1 185.8,2360.5 186.5 C 2352.8 189.7,2351.2 190.7,2347.4 194.5 C 2345.2 196.7,2341.9 201.4,2340.1 204.9 C 2337.4 210.4,2337 212.3,2337 218.9 C 2337 227.1,2338.9 234.4,2342.3 239.5 C 2344.5 242.7,2350.0 247.8,2351.3 247.9 C 2351.8 247.9,2353.3 248.8,2354.8 249.8 C 2356.3 250.8,2360.3 252.4,2363.8 253.4 C 2369.8 255.0,2370.6 255.0,2377.8 253.4 C 2382.0 252.5,2386.6 251.1,2388.0 250.4 C 2389.4 249.7,2393.5 248.1,2397.0 247.0 C 2400.5 245.8,2412.0 241.1,2422.5 236.5 C 2432.9 232.0,2444.2 227.3,2447.5 226.1 C 2450.8 224.8,2455.3 223.0,2457.5 222.0 C 2459.7 221.1,2463.9 219.2,2467 218.0 C 2477.0 213.8,2481.4 211.9,2485 210.0 C 2486.9 209.0,2490.0 207.9,2492 207.5 C 2498.0 206.2,2506.9 200.8,2510.8 196.0 C 2519.0 186.1,2519.5 184.7,2519.5 171.5 C 2519.5 160.9,2519.2 158.9,2517.2 155.3 C 2508.9 139.8,2488.7 131.8,2473.5 138.1 M 2371 277.3 C 2363.3 279.5,2358.8 282.2,2353.7 287.4 C 2347.7 293.6,2343.5 305.3,2344.3 313.5 C 2345.0 320.6,2348.8 328.6,2354.5 334.7 C 2358.6 339.1,2360.7 340.5,2366.5 342.4 C 2372.9 344.5,2376.2 344.8,2406.5 345.9 C 2424.6 346.5,2448.9 347.5,2460.5 348.0 C 2476.0 348.8,2483.0 348.7,2487.0 347.9 C 2503.3 344.4,2515 329.7,2515 312.6 C 2515 306.2,2514.5 304.3,2511.5 298.3 C 2505.6 286.6,2497.3 280.7,2483.9 279.0 C 2479.8 278.5,2461.4 277.8,2443 277.5 C 2424.5 277.2,2401.8 276.7,2392.5 276.4 C 2380.1 276.1,2374.2 276.3,2371 277.3"/></g></svg>
+                <span class="mcard__live"></span>
+                <p class="mcard__name" id="joinname"></p>
+                <span class="mcard__tag">Leadish Community</span>
+              </div>
+            </div>
           </div>
         </div>
         <div class="win__letter">
@@ -151,6 +179,25 @@
   joinBtn.addEventListener('click', (e) => {
     e.preventDefault(); joinBtn.hidden = true; joinBox.hidden = false; opened.at = Date.now(); form.name.focus()
   })
+  function showCard() {
+    const done = document.getElementById('joindone'), conf = document.getElementById('conf'), card = document.getElementById('mcard')
+    const cols = ['#7654D6', '#9B7BF0', '#20B878', '#0C1920']
+    for (let k = 0; k < 26; k++) {
+      const i = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 110 + Math.random() * 130
+      i.style.background = cols[k % 4]
+      i.style.setProperty('--x', Math.cos(a) * d * 1.4 + 'px'); i.style.setProperty('--y', Math.sin(a) * d - 40 + 'px')
+      i.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); i.style.animationDelay = (.35 + Math.random() * .15) + 's'
+      conf.appendChild(i)
+    }
+    form.hidden = true; done.hidden = false; requestAnimationFrame(() => done.classList.add('is-shown'))
+    if (matchMedia('(hover: hover)').matches) {
+      card.parentNode.addEventListener('pointermove', (e) => {
+        const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5
+        card.style.animation = 'none'; card.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`
+      })
+      card.parentNode.addEventListener('pointerleave', () => { card.style.transform = '' })
+    }
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
     const data = { name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
@@ -167,8 +214,8 @@
     try {
       const r = await fetch('/api/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       if (!r.ok) throw new Error(r.status)
-      document.getElementById('joinname').textContent = data.name.split(' ')[0]
-      form.hidden = true; document.getElementById('joindone').hidden = false
+      document.getElementById('joinname').textContent = data.name
+      showCard()
     } catch (x) {
       go.disabled = false; go.textContent = 'Join'
       err.textContent = 'Something went wrong. Please try again.'; err.hidden = false
