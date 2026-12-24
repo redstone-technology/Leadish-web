@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="mist">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nice to meet you | Leadish</title>
+<meta name="description" content="Leadish lets sales reps practise on AI customers, and shows their managers exactly what each rep needs to fix.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E4E4EC">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+  /* Networking page: the QR code on the Leadish business card opens leadish.app/network.
+     Placeholder until the full design is ready: who we are in one line, and two ways in. */
+  @font-face { font-family: "Quicksand"; src: url("/assets/fonts/quicksand-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+  body { background-image: var(--grain-page); }
+  .net { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: clamp(24px, 6vh, 72px) 0 clamp(40px, 8vh, 90px); overflow-x: clip; }
+  .net__logo { display: inline-flex; padding: 6px 0; }
+  .net__logo img { height: 26px; width: auto; }
+  .net__main { display: grid; place-content: center; justify-items: center; gap: 22px; max-width: 960px; margin: 0 auto; padding: 40px 0; text-align: center; }
+  .net__hi { margin: 0; font-family: "Quicksand", var(--font); font-size: clamp(40px, 10vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -.01em; color: var(--ink); -webkit-text-stroke: .035em var(--ink); paint-order: stroke fill; }
+  .net__i { position: relative; }
+  .net__i::after { content: ""; position: absolute; left: 50%; top: .235em; width: .2em; height: .2em; border-radius: 50%; background: var(--green); transform: translateX(-50%); }
+  .net__line { margin: 0; max-width: 30ch; color: var(--text-2, #3a4650); font-size: clamp(18px, 2.4vw, 21px); line-height: 1.5; }
+  .net__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+  .net__mail { margin-top: 6px; color: var(--text-3); font-size: 15px; }
+  .net__mail a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .net__wave { position: fixed; left: 0; right: 0; bottom: -4vw; z-index: -1; width: 100%; height: auto; opacity: .9; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg class="net__wave" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A57E6"/><stop offset=".4" stop-color="#B39CFF"/><stop offset=".7" stop-color="#8BE8D9"/><stop offset="1" stop-color="#2CC486"/></linearGradient>
+    <linearGradient id="wd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4B2FB0"/><stop offset=".4" stop-color="#7656D8"/><stop offset=".7" stop-color="#4FB8A8"/><stop offset="1" stop-color="#178A5A"/></linearGradient>
+  </defs>
+  <path stroke="url(#wd)" stroke-width="70" fill="none" d="M -60 300 C 560 300, 880 110, 1500 110"/>
+  <path stroke="url(#wg)" stroke-width="48" fill="none" d="M -60 300 C 560 300, 880 110, 1500 110"/>
+</svg>
+<div class="net wrap">
+  <a class="net__logo" href="/" aria-label="Leadish"><img src="/assets/logo.svg" alt="Leadish"></a>
+  <main class="net__main">
+    <h1 class="net__hi">N<span class="net__i">ı</span>ce to meet you</h1>
+    <p class="net__line">Leadish lets sales reps practise on AI customers, and shows their managers exactly what each rep needs to fix.</p>
+    <div class="net__cta">
+      <a class="btn btn--primary btn--l" href="https://play.leadish.app/demo">Try the demo</a>
+      <a class="btn btn--glass btn--l" href="/book">Book a call</a>
+    </div>
+    <p class="net__mail">or say hi at <a href="mailto:tayeb@leadish.app">tayeb@leadish.app</a></p>
+  </main>
+</div>
+</body>
+</html>
