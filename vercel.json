@@ -20,5 +20,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/for/:name",
+      "destination": "/for/gift"
+    }
   ]
 }
