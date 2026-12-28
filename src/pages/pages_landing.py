@@ -11,7 +11,7 @@ CLOSE = ("See how your team performs.",
 
 LEADERBOARD = """<div class="u-card">
   <div class="u-title">Live leaderboard <span class="u-pill u-pill--g">Round in play</span></div>
-  <div class="u-row u-row--lead"><span class="u-pos">1</span><span class="u-av" style="background:#7654D6">S</span><span class="u-name">Sara</span><span class="u-score">24</span></div>
+  <div class="u-row u-row--lead"><span class="u-pos">1</span><span class="u-av" style="background:#2F6BE0">S</span><span class="u-name">Sara</span><span class="u-score">24</span></div>
   <div class="u-row"><span class="u-pos">2</span><span class="u-av" style="background:#20B878">N</span><span class="u-name">Noor</span><span class="u-score">21</span></div>
   <div class="u-row"><span class="u-pos">3</span><span class="u-av" style="background:#E19440">O</span><span class="u-name">Omar</span><span class="u-score">14</span></div>
   <div class="u-row"><span class="u-pos">4</span><span class="u-av" style="background:#3CB4F0">M</span><span class="u-name">Maha</span><span class="u-score">9</span></div>
@@ -65,7 +65,7 @@ def scenario_cards():
         out.append(f"""<div class="u-card">
   <div class="u-cust"><img src="/assets/{img}" alt="" width="40" height="40" loading="lazy"><span><b>{name}</b><small>AI customer · {role}</small></span></div>
   <p class="u-say">{line}</p>
-  <p style="margin-top:12px;font-size:13px;font-weight:600;color:#0B7F4F">{goal}</p>
+  <p style="margin-top:12px;font-size:13px;font-weight:600;color:#087547">{goal}</p>
 </div>""")
     return f'<div class="u-grid">{"".join(out)}</div>'
 

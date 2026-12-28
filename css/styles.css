@@ -1,7 +1,7 @@
 /* Leadish — landing page
-   Brand: Deep Ink #0C1920 · Leadish Green #20B878 · Leadish Purple #7654D6 · Soft Grey #E4E4EC
+   Brand: Deep Ink #0C1920 · Leadish Green #20B878 · Leadish Blue #2F6BE0 · Soft Grey #E4E4EC
    Type: Sora (Latin) · Readex Pro (Arabic)
-   Green is the rep's voice. Purple is the AI customer's response.
+   Green is the rep's voice. Blue is the AI customer's response.
    Flat colour, frosted grain, glass. One solid line: the brand's conversation line. */
 
 @font-face {
@@ -22,10 +22,10 @@
 :root {
   --ink: #0C1920;
   --green: #20B878;
-  --violet: #7654D6;
+  --blue: #2F6BE0;
   --grey: #E4E4EC;
   --you-fill: #20B878;
-  --ai-fill: #7654D6;
+  --ai-fill: #2F6BE0;
 
   --font: "Sora", "Readex Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ar: "Readex Pro", "Sora", system-ui, sans-serif;
@@ -70,12 +70,12 @@
   --btn-hover: rgba(12, 25, 32, .97);
   --btn-text: #FFFFFF;
 
-  --you: #0B7F4F;
+  --you: #087547;
   --you-soft: rgba(32, 184, 120, .16);
   --you-fill: #20B878;
-  --ai: #6444C8;
-  --ai-soft: rgba(118, 84, 214, .14);
-  --ai-fill: #7654D6;
+  --ai: #2457C5;
+  --ai-soft: rgba(47, 107, 224, .14);
+  --ai-fill: #2F6BE0;
   --ribbon: #20B878;
   --chip: #E4E4EC;
 }
@@ -89,7 +89,7 @@
   --glass-thin: rgba(255, 255, 255, .32);
   --glass-thick: rgba(255, 255, 255, .74);
   --text-3: rgba(12, 25, 32, .64);
-  --ribbon: #7654D6;
+  --ribbon: #2F6BE0;
   --chip: #F4F4F8;
 }
 
@@ -122,7 +122,7 @@
   --you-soft: rgba(32, 184, 120, .24);
   --you-fill: #17E39B;
   --ai: #B6A2FF;
-  --ai-soft: rgba(118, 84, 214, .32);
+  --ai-soft: rgba(47, 107, 224, .32);
   --ai-fill: #8E63FF;
   --ribbon: #17E39B;
   --chip: #E4E4EC;
@@ -650,7 +650,7 @@ section { position: relative; }
   .foot__row { flex-direction: column; align-items: flex-start; }
 }
 
-/* ───────────── Hero: two-line headline, one button, the story in a purple panel (mirrors the phone) ───────────── */
+/* ───────────── Hero: two-line headline, one button, the story in a blue panel (mirrors the phone) ───────────── */
 .hero--story { padding-top: clamp(124px, 15vh, 156px); }
 .hero__title { font-size: clamp(42px, 6vw, 84px); line-height: 1; }
 .hero__title .ln { display: block; white-space: nowrap; }
@@ -667,7 +667,7 @@ section { position: relative; }
 .js .hl.in { background-size: 100% .11em; }
 
 .story { margin-top: clamp(36px, 5vh, 56px); padding-bottom: 32px; }
-.story__panel { position: relative; overflow: hidden; padding: 26px; border-radius: var(--r-xl); background: #7654D6 var(--grain-glass); box-shadow: 0 30px 70px -40px rgba(50, 24, 140, .7); }
+.story__panel { position: relative; overflow: hidden; padding: 26px; border-radius: var(--r-xl); background: #2F6BE0 var(--grain-glass); box-shadow: 0 30px 70px -40px rgba(12, 25, 32, .7); }
 .story__line { left: 0; top: 0; width: 100%; height: 100%; transform: none; }
 .story__line path { stroke: #20B878; }
 .story__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; text-align: left; }
@@ -675,7 +675,7 @@ section { position: relative; }
   display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 24px;
   background: rgba(255, 255, 255, .93) var(--grain-glass);
   -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .5), 0 18px 34px -20px rgba(30, 12, 90, .6);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 255, 255, .5), 0 18px 34px -20px rgba(12, 25, 32, .6);
   transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
 .scard__tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: -.015em; color: var(--text); }
@@ -712,12 +712,12 @@ section { position: relative; }
 .mgr__say small { display: block; font-size: 11px; font-weight: 600; color: var(--you); }
 
 /* motion: the active step lifts and gets a coloured ring */
-[data-story] .scard.is-active { transform: translateY(-6px); box-shadow: inset 0 1px 0 #fff, 0 0 0 2px #2BD08A, 0 26px 44px -20px rgba(30, 12, 90, .75); }
-[data-story] .scard--call.is-active { box-shadow: inset 0 1px 0 #fff, 0 0 0 2px #B9A6FF, 0 26px 44px -20px rgba(30, 12, 90, .75); }
+[data-story] .scard.is-active { transform: translateY(-6px); box-shadow: inset 0 1px 0 #fff, 0 0 0 2px #2BD08A, 0 26px 44px -20px rgba(12, 25, 32, .75); }
+[data-story] .scard--call.is-active { box-shadow: inset 0 1px 0 #fff, 0 0 0 2px #8DB2F5, 0 26px 44px -20px rgba(12, 25, 32, .75); }
 [data-story] .scard.is-active .scard__tag b { background: var(--you-fill); color: #fff; }
 [data-story] .scard--call.is-active .scard__tag b { background: var(--ai-fill); color: #fff; }
 .mgr__play.pulse, .m-heromgr__play.pulse { animation: playpulse 1.2s var(--ease); }
-@keyframes playpulse { 0% { box-shadow: 0 0 0 0 rgba(118, 84, 214, .5); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes playpulse { 0% { box-shadow: 0 0 0 0 rgba(47, 107, 224, .5); } 100% { box-shadow: 0 0 0 14px transparent; } }
 .fly-chip {
   position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
   padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: -.02em;
