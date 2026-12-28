@@ -6,7 +6,7 @@ The site at leadish.app. Plain HTML, CSS and JavaScript. No build step: Vercel s
 index.html          the page (logo and mascot are inline SVG symbols at the top of <body>)
 css/styles.css      all styles; colours and glass live in the tokens at the top
 js/main.js          colour picker, scroll reveals, the looping call, the replay panel, the leaderboard
-assets/             fonts (Sora, Readex Pro Arabic), mascot faces, favicon, share image
+assets/             fonts (Sora, Readex Pro Arabic), customers' faces, players' robots (`robots/`), favicon, share image
 ```
 
 ## Colour
@@ -45,7 +45,7 @@ the booking or email it to tayeb@leadish.app, so no lead is lost silently.
 
 ## Brand notes
 
-- Green is the rep's voice, purple is the AI customer's response. The line behind the glass is the brand's conversation line, in one solid colour. Backgrounds are flat with a fine grain.
+- Green is the rep's voice, blue is the AI customer's response (it was purple until the app changed on 2026-11-29). The line behind the glass is the brand's conversation line, in one solid colour. Backgrounds are flat with a fine grain.
 - Headlines use Sora. The brand guide's headline face, Forma DJR Display, needs a web licence before it can be added.
 - Names, scores and calls shown in the interface are sample data.
 
