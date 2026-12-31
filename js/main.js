@@ -91,30 +91,31 @@
     }
   }
 
-  /* ── Manager's desk: pick a call, see its replay ── */
+  /* ── Manager's History: pick a call, see its review ── */
+  // made: what each part of the score gave (result out of 40, objections 20, conversation 40)
   var CALLS = [
-    { title: 'Noor and Khalid Aziz', sub: 'Restaurants · Hostile · 03:52', img: 'assets/customer-cap.webp', time: '03:52', score: 21, rap: 60,
-      rep: 'Noor', ai: 'Khalid', lines: [['ai', "I'm busy. You have one minute."], ['you', 'One question, then. What does an empty table cost you on a Tuesday?'], ['ai', 'Too much. Go on.']] },
-    { title: 'Sara and Adel Rasheed', sub: 'Real estate · Neutral · 04:22', img: 'assets/customer-neutral.webp', time: '04:22', score: 18, rap: 50,
-      rep: 'Sara', ai: 'Adel', lines: [['ai', 'Why this building and not the one next door?'], ['you', 'The handover date. This one is ready in March.'], ['ai', 'Then show it to me on Sunday.']] },
-    { title: 'Omar and Mariam Saleh', sub: 'Gyms & fitness · Guarded · 02:28', img: 'assets/customer-hat.webp', time: '02:28', score: 14, rap: 46,
-      rep: 'Omar', ai: 'Mariam', lines: [['ai', 'We already have a supplier.'], ['you', 'What would make you switch?'], ['ai', 'A better price. Send it over.']] },
-    { title: 'Maha and Mariam Saleh', sub: 'Gyms & fitness · Guarded · 01:31', img: 'assets/customer-hat.webp', time: '01:31', score: 9, rap: 41,
-      rep: 'Maha', ai: 'Mariam', lines: [['ai', 'Just send me an email.'], ['you', 'Sure. What should it answer first?'], ['ai', 'The price.']] },
-    { title: 'Yousef and Khalid Aziz', sub: 'Restaurants · Hostile · 01:57', img: 'assets/customer-cap.webp', time: '01:57', score: 5, rap: 25,
-      rep: 'Yousef', ai: 'Khalid', lines: [['ai', "I'm busy. You have one minute."], ['you', 'Our package includes three plans, and the first one…'], ['ai', 'Not interested. Goodbye.']] }
+    { rep: 'Noor', buyer: 'Khalid Aziz', about: 'Owner · Marsa Cafe', time: '3:52', score: 86, result: 'Won', cls: 'res--won', mood: 80, made: [40, 20, 26],
+      lines: [['ai', "I'm busy. You have one minute."], ['you', 'One question, then. What does an empty table cost you on a Tuesday?'], ['ai', 'Too much. Go on.']] },
+    { rep: 'Sara', buyer: 'Adel Rasheed', about: 'Property buyer', time: '4:22', score: 78, result: 'Won', cls: 'res--won', mood: 74, made: [40, 20, 18],
+      lines: [['ai', 'Why this building and not the one next door?'], ['you', 'The handover date. This one is ready in March.'], ['ai', 'Then show it to me on Sunday.']] },
+    { rep: 'Omar', buyer: 'Mariam Saleh', about: 'Owner · Pulse Gym', time: '2:28', score: 55, result: 'Step forward', cls: 'res--step', mood: 58, made: [20, 20, 15],
+      lines: [['ai', 'We already have a supplier.'], ['you', 'What would make you switch?'], ['ai', 'A better price. Send it over.']] },
+    { rep: 'Maha', buyer: 'Mariam Saleh', about: 'Owner · Pulse Gym', time: '1:31', score: 28, result: 'Not won', cls: '', mood: 41, made: [0, 10, 18],
+      lines: [['ai', 'Just send me an email.'], ['you', 'Sure. What should it answer first?'], ['ai', "The price. I'll read it when I can."]] },
+    { rep: 'Yousef', buyer: 'Khalid Aziz', about: 'Owner · Marsa Cafe', time: '1:57', score: 0, result: 'Not won', cls: '', mood: 12, made: [0, 0, 0],
+      lines: [['ai', "I'm busy. You have one minute."], ['you', 'Our package includes three plans, and the first one…'], ['ai', "It's not for me. Goodbye."]] },
+    { rep: 'Noor', buyer: 'Adel Rasheed', about: 'Property buyer', time: '3:10', score: 61, result: 'Step forward', cls: 'res--step', mood: 63, made: [20, 20, 21],
+      lines: [['ai', 'I want to talk to my wife first.'], ['you', 'Of course. What will she ask about?'], ['ai', 'The school run. Call me on Sunday.']] },
+    { rep: 'Omar', buyer: 'Khalid Aziz', about: 'Owner · Marsa Cafe', time: '3:05', score: 74, result: 'Won', cls: 'res--won', mood: 72, made: [40, 20, 14],
+      lines: [['ai', 'Too expensive. Why should I pay more?'], ['you', 'What did the cheap one cost you last month?'], ['ai', 'Fine. Come by on Monday.']] }
   ];
-  var rows = $$('#calls tr'), scrub = $('#scrub'), player = $('#player');
+  var PARTS = [40, 20, 40];
+  var rows = $$('#calls .hist__row'), scrub = $('#scrub'), player = $('#player');
   if (scrub) {
     var BARS = 34, playing = null, pos = 0;
-    function drawScrub(seed) {
+    function drawScrub() {
       scrub.textContent = '';
-      for (var i = 0; i < BARS; i++) {
-        var b = document.createElement('i');
-        var h = 28 + Math.abs(Math.sin((i + 1) * (seed + 2) * 0.73) * 58) + ((i * 7 + seed * 13) % 14);
-        b.style.setProperty('--h', Math.min(100, h).toFixed(0) + '%');
-        scrub.appendChild(b);
-      }
+      for (var i = 0; i < BARS; i++) scrub.appendChild(document.createElement('i'));
       paint(0);
     }
     function paint(n) { pos = n; $$('i', scrub).forEach(function (b, i) { b.classList.toggle('on', i < n); }); }
@@ -122,26 +123,31 @@
     function pick(i) {
       var c = CALLS[i]; if (!c) return;
       stop();
-      rows.forEach(function (r, j) { r.setAttribute('aria-current', String(i === j)); });
-      $('#r-title').textContent = c.title;
-      $('#r-sub').textContent = c.sub;
-      $('#r-img').src = c.img;
+      rows.forEach(function (r, j) { r.setAttribute('aria-pressed', String(i === j)); });
+      var title = $('#r-title'), buyer = document.createElement('span');
+      title.textContent = c.rep + ' ';
+      buyer.textContent = 'with ' + c.buyer;
+      title.appendChild(buyer);
+      $('#r-sub').textContent = c.about;
       $('#r-time').textContent = c.time;
       $('#r-score').textContent = c.score;
-      $('#r-rap').textContent = c.rap;
+      $('#r-res').textContent = c.result;
+      $('#r-res').className = c.cls;
+      $('#r-mood').textContent = c.mood;
+      $$('#r-made > div').forEach(function (d, k) {
+        $('i', d).style.setProperty('--w', (c.made[k] / PARTS[k] * 100) + '%');
+        $('span:last-child', d).textContent = c.made[k] + '/' + PARTS[k];
+      });
       var t = $('#r-talk'); t.textContent = '';
       c.lines.forEach(function (l, k) {
         var p = document.createElement('p'); p.className = 'say say--' + l[0] + ' is-new';
         p.style.animationDelay = (k * 70) + 'ms';
-        var s = document.createElement('small'); s.textContent = l[0] === 'ai' ? c.ai : c.rep;
+        var s = document.createElement('small'); s.textContent = l[0] === 'ai' ? c.buyer.split(' ')[0] : c.rep;
         p.appendChild(s); p.appendChild(document.createTextNode(l[1])); t.appendChild(p);
       });
-      drawScrub(i);
+      drawScrub();
     }
-    rows.forEach(function (r, i) {
-      r.addEventListener('click', function () { pick(i); });
-      r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
-    });
+    rows.forEach(function (r, i) { r.addEventListener('click', function () { pick(i); }); });
     $('button', player).addEventListener('click', function () {
       if (playing) { stop(); return; }
       if (pos >= BARS) paint(0);
@@ -149,48 +155,47 @@
       this.setAttribute('aria-label', 'Pause recording');
       playing = setInterval(function () { paint(pos + 1); if (pos >= BARS) stop(); }, 160);
     });
-    drawScrub(0);
+    drawScrub();
     paint(12);
   }
 
-  /* ── Leaderboard: scores land, rows trade places ── */
+  /* ── Leaderboard: a call's score lands, players trade places ── */
   $$('[data-board]').forEach(function (board) {
     if (reduce || !('IntersectionObserver' in window)) return;
-    var START = $$('.row', board).map(function (r) { return { name: $('.row__name', r).textContent, score: +r.dataset.score, tries: +r.dataset.tries }; });
-    var names = START.map(function (s) { return s.name; });
-    var MOVES = [['Sara', 23], ['Omar', 19], ['Maha', 16], ['Yousef', 12], ['Omar', 24]].filter(function (mv) { return names.indexOf(mv[0]) > -1; });
-    var m = 0, loop = null;
-    function rowOf(name) { return $$('.row', board).filter(function (r) { return $('.row__name', r).textContent === name; })[0]; }
-    function order() {
-      var list = $$('.row', board);
-      var first = list.map(function (r) { return r.getBoundingClientRect().top; });
-      list.slice().sort(function (a, b) { return b.dataset.score - a.dataset.score; }).forEach(function (r) { board.appendChild(r); });
-      list.forEach(function (r, i) {
-        var dy = first[i] - r.getBoundingClientRect().top;
-        if (!dy) return;
-        r.style.transition = 'none';
-        r.style.transform = 'translateY(' + dy + 'px)';
-        requestAnimationFrame(function () {
-          r.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1)';
-          r.style.transform = '';
-        });
-      });
-      $$('.row', board).forEach(function (r, i) { $('.row__pos', r).textContent = i + 1; });
+    var slots = $$('[data-slot]', board);                       // first place first
+    var players = slots.map(function (s) { return $('.ab__who', s); });
+    var START = players.map(function (p) { return { p: p, points: +p.dataset.points, won: +p.dataset.won, calls: +p.dataset.calls }; });
+    // [player, the call's score out of 100, won?]
+    var MOVES = [['Sara', 71, 1], ['Yousef', 58, 0], ['Omar', 74, 1], ['Maha', 36, 0]].filter(function (mv) {
+      return players.some(function (p) { return p.dataset.name === mv[0]; });
+    });
+    var state = START, m = 0, loop = null;
+
+    function paint(s) {
+      $('.ab__pts', s.p).textContent = s.points;
+      $('.ab__meta', s.p).textContent = s.won + ' closed · ' + s.calls + (s.calls === 1 ? ' call' : ' calls');
     }
-    function paintRow(r, score, tries) {
-      r.dataset.score = score; r.dataset.tries = tries;
-      $('.row__score', r).textContent = score;
-      $$('.row__tries i', r).forEach(function (d, i) { d.classList.toggle('used', i < tries); });
+    function order() {
+      var first = players.map(function (p) { return p.getBoundingClientRect(); });
+      state.slice().sort(function (a, b) { return b.points - a.points; }).forEach(function (s, i) {
+        if (s.p.parentNode !== slots[i]) slots[i].insertBefore(s.p, $('.ab__step', slots[i]));
+      });
+      players.forEach(function (p, i) {
+        var now = p.getBoundingClientRect(), dx = first[i].left - now.left, dy = first[i].top - now.top;
+        if ((dx || dy) && p.animate) p.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.45,0,.1,1)' });
+      });
     }
     function play() {
-      if (m >= MOVES.length) {
-        START.forEach(function (s) { paintRow(rowOf(s.name), s.score, s.tries); });
-        m = 0; order(); return;
-      }
-      var mv = MOVES[m++], r = rowOf(mv[0]);
-      paintRow(r, mv[1], Math.min(3, +r.dataset.tries + 1));
-      r.classList.remove('bump'); void r.offsetWidth; r.classList.add('bump');
-      setTimeout(order, 260);
+      if (m >= MOVES.length) { state = START; m = 0; state.forEach(paint); order(); return; }
+      var mv = MOVES[m++];
+      state = state.map(function (s) {
+        return s.p.dataset.name === mv[0] ? { p: s.p, points: s.points + mv[1], won: s.won + mv[2], calls: s.calls + 1 } : s;
+      });
+      state.forEach(paint);
+      var p = players.filter(function (x) { return x.dataset.name === mv[0]; })[0];
+      p.classList.add('is-scoring');
+      setTimeout(function () { p.classList.remove('is-scoring'); }, 1200);
+      setTimeout(order, 420);
     }
     new IntersectionObserver(function (entries) {
       clearInterval(loop);

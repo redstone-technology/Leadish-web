@@ -1,73 +1,92 @@
 import { Check } from '@phosphor-icons/react/dist/csr/Check'
-import { CrownSimple } from '@phosphor-icons/react/dist/csr/CrownSimple'
 import { PhoneX } from '@phosphor-icons/react/dist/csr/PhoneX'
-import { Bar, Count, Fly, Stage, States, Window, type Act, type Rect } from './kit'
-import { BLOBS, type Face } from './blobs'
+import { Count, Fly, Stage, States, Window, type Act, type Rect } from './kit'
 import './leadish.css'
 
 // Leadish, variant C. A system story, no cursor (built from the
 // `subscriptions` gold). One live leaderboard for the whole challenge; the
 // call card beside it is what changes, one rep and one AI customer at a time.
-// Only a call's result touches the board: a close sends its points flying
-// into that rep's row, the score rolls, and the rep moves up only if the new
-// score passes someone (the crown moves only if #1 changes). A hang-up gives
-// nothing: the face turns sad and the board stays put.
+// Only a call's score touches the board: it flies to that rep's place, the
+// points roll, and the rep moves up only if the new total passes someone (the
+// crown moves only if #1 changes). A hang-up gives nothing here.
 //
-// Beats: Sara closes (+6), passes Noor, the crown moves to her. Maha's
-// customer hangs up: no points. Omar closes (+9), passes Noor into 2nd, the
-// crown stays. Time's up: "Challenge over · Sara wins". The reset has a seen
-// cause: the board clears and a fresh challenge starts.
+// Beats: Sara wins her call (+86), passes Noor, the crown moves to her. Maha's
+// customer hangs up: no points. Omar wins (+74), passes Noor into 2nd, the
+// crown stays. Time's up: "Final standings". The reset has a seen cause: the
+// board clears and a fresh challenge starts.
+//
+// The board is the app's big screen (play.leadish.app/board/<code>), light, as
+// it opens by default: the label and the challenge's name, the clock, the join
+// code, a podium for the top three and rows under it (src/09d-board.jsx in the
+// app). Points add up each call's score out of 100. Players are the app's
+// robots, exported by tools/robots.mjs.
 //
 // Plan
 // - Place: the hero of leadish.app under the headline, full width on the
-//   brand purple. Desktop 880 x 424 (fills to the column), phone 358 x 520.
-// - Look: the real product (play.leadish.app) is black with one neon green.
-// - Focal object: the leaderboard. Satellite: the call card, straddling the
-//   window's sidebar, so it covers chrome, never a row.
+//   brand blue. Desktop 880 x 500 (fills to the column), phone 358 x 592.
+// - Focal object: the podium. Satellite: the call card, over the window's
+//   left edge, never over a player.
 
-type Tag = 'call' | 'closed' | 'hung'
-type Name = 'Noor' | 'Sara' | 'Omar' | 'Maha'
-const NAMES: Name[] = ['Noor', 'Sara', 'Omar', 'Maha']
+type Name = 'Noor' | 'Sara' | 'Omar' | 'Maha' | 'Yousef'
+const NAMES: Name[] = ['Noor', 'Sara', 'Omar', 'Maha', 'Yousef']
+const ROBOT: Record<Name, string> = {
+  Noor: '/assets/robots/noor.svg',
+  Sara: '/assets/robots/sara.svg',
+  Omar: '/assets/robots/omar.svg',
+  Maha: '/assets/robots/maha.svg',
+  Yousef: '/assets/robots/yousef.svg',
+}
 
 type Call = {
   rep: Name
-  result: 'closed' | 'hung'
-  points: number
-  customer: { name: string; role: string; img: string }
+  result: 'won' | 'hung'
+  // the call's score out of 100: before its last line, and at the end
+  before: number
+  score: number
+  customer: { name: string; business: string; img: string }
   lines: [string, string]
 }
 
 const CALLS: Call[] = [
   {
     rep: 'Sara',
-    result: 'closed',
-    points: 6,
-    customer: { name: 'Khalid Aziz', role: 'Restaurant owner', img: 'assets/customer-cap.webp' },
+    result: 'won',
+    before: 38,
+    score: 86,
+    customer: { name: 'Khalid Aziz', business: 'Restaurant owner', img: '/assets/customer-cap.webp' },
     lines: ['Too expensive. Why should I pay more?', 'Fine. Thursday, after lunch.'],
   },
   {
     rep: 'Maha',
     result: 'hung',
-    points: 0,
-    customer: { name: 'Adel Rasheed', role: 'Property buyer', img: 'assets/customer-neutral.webp' },
-    lines: ['Why this building and not the one next door?', 'Not interested. Goodbye.'],
+    before: 0,
+    score: 0,
+    customer: { name: 'Adel Rasheed', business: 'Property buyer', img: '/assets/customer-neutral.webp' },
+    lines: ['Why this building and not the one next door?', "It's not for me. Goodbye."],
   },
   {
     rep: 'Omar',
-    result: 'closed',
-    points: 9,
-    customer: { name: 'Mariam Saleh', role: 'Gym owner', img: 'assets/customer-hat.webp' },
+    result: 'won',
+    before: 34,
+    score: 74,
+    customer: { name: 'Mariam Saleh', business: 'Gym owner', img: '/assets/customer-hat.webp' },
     lines: ['We already have a supplier.', "Send me the price. I'll switch."],
   },
 ]
 
-const SCORES: Record<Name, number> = { Noor: 21, Sara: 18, Omar: 14, Maha: 9 }
+type Tally = { points: number; won: number; calls: number }
+const TALLIES: Record<Name, Tally> = {
+  Noor: { points: 172, won: 2, calls: 2 },
+  Sara: { points: 148, won: 1, calls: 2 },
+  Omar: { points: 121, won: 1, calls: 2 },
+  Maha: { points: 64, won: 0, calls: 1 },
+  Yousef: { points: 25, won: 0, calls: 1 },
+}
 
 type Clock = 't3' | 't2' | 't1' | 'up'
-type CallState = 'talk' | 'closed' | 'hung'
+type CallState = 'talk' | 'won' | 'hung'
 type S = {
-  scores: Record<Name, number>
-  tags: Record<Name, Tag>
+  tallies: Record<Name, Tally>
   order: Name[]
   crown: boolean
   // which call card is showing (-1: none), its line, its status, its budding chip
@@ -81,15 +100,16 @@ type S = {
   fly: null | { k: number; from: Rect; to: Rect; go: boolean }
 }
 
-const byScore = (s: Record<Name, number>) => NAMES.slice().sort((a, b) => s[b] - s[a])
-// Who is on top when time runs out, worked out from the calls themselves
-const FINAL = CALLS.reduce((t, c) => ({ ...t, [c.rep]: t[c.rep] + c.points }), { ...SCORES })
-const WINNER = byScore(FINAL)[0]
+type Tallies = Record<Name, Tally>
+const byPoints = (t: Tallies) => NAMES.slice().sort((a, b) => t[b].points - t[a].points)
+const afterCall = (t: Tallies, c: Call): Tallies => ({
+  ...t,
+  [c.rep]: { points: t[c.rep].points + c.score, won: t[c.rep].won + (c.result === 'won' ? 1 : 0), calls: t[c.rep].calls + 1 },
+})
 
 const START: S = {
-  scores: { ...SCORES },
-  tags: { Noor: 'closed', Sara: 'call', Omar: 'hung', Maha: 'closed' },
-  order: byScore(SCORES),
+  tallies: TALLIES,
+  order: byPoints(TALLIES),
   crown: true,
   card: 0,
   line: 0,
@@ -101,13 +121,13 @@ const START: S = {
   fly: null,
 }
 
-// The poster: Sara's close has landed, she's on top under the crown
-const POSTER_SCORES = { ...SCORES, Sara: 24 }
-const POSTER: S = { ...START, scores: POSTER_SCORES, order: byScore(POSTER_SCORES), tags: { ...START.tags, Sara: 'closed' }, line: 1, call: 'closed' }
+// The poster: Sara's call has landed, she's on top under the crown
+const POSTER_TALLIES = afterCall(TALLIES, CALLS[0])
+const POSTER: S = { ...START, tallies: POSTER_TALLIES, order: byPoints(POSTER_TALLIES), line: 1, call: 'won' }
 
 // The script keeps its own copy of the board (it is deterministic), so it
-// knows before it moves anything whether a close is a pass and a new #1
-type Mirror = { scores: Record<Name, number>; order: Name[] }
+// knows before it moves anything whether a win is a pass and a new #1
+type Mirror = { tallies: Tallies; order: Name[] }
 
 async function play(a: Act<S>, k: number, m: Mirror) {
   const c = CALLS[k]
@@ -116,31 +136,32 @@ async function play(a: Act<S>, k: number, m: Mirror) {
   await a.set({ line: 1 })
   await a.wait(1100)
   if (c.result === 'hung') {
-    // No points: the card and the row say it, and the board doesn't move
+    // No points: the card says it, the row counts the call, and nobody moves
     a.mark(`hung-${k}`)
-    await a.set((s) => ({ call: 'hung', tags: { ...s.tags, [c.rep]: 'hung' } }))
+    m.tallies = afterCall(m.tallies, c)
+    await a.set({ call: 'hung', tallies: m.tallies })
     await a.wait(1400)
     return
   }
   // The call ends: the card says it on its own status, and the points bud off it
-  a.mark(`closed-${k}`)
-  await a.set({ call: 'closed', chip: true })
+  a.mark(`won-${k}`)
+  await a.set({ call: 'won', chip: true })
   await a.wait(320)
-  // Measured where they show: rows are placed by a transform (their rank),
-  // so a layout rect would aim every flight at the top row
+  // Measured where they show: players are placed by a transform (their rank),
+  // so a layout rect would aim every flight at first place
   const from = a.rect(`chip-${k}`)
   const to = a.rect(`score-${c.rep}`)
   await a.set({ chip: false, fly: { k, from, to, go: false } })
   await a.wait(60)
   await a.set((s) => ({ fly: { ...s.fly!, go: true } }))
   await a.wait(900)
-  // Landed: the score rolls, the row's face and tag change with it
+  // Landed: the points roll
   a.mark(`landed-${k}`)
-  m.scores = { ...m.scores, [c.rep]: m.scores[c.rep] + c.points }
-  await a.set((s) => ({ fly: null, scores: m.scores, tags: { ...s.tags, [c.rep]: 'closed' } }))
+  m.tallies = afterCall(m.tallies, c)
+  await a.set({ fly: null, tallies: m.tallies })
   await a.wait(450)
   // Only a pass moves anyone; only a new #1 moves the crown
-  const order = byScore(m.scores)
+  const order = byPoints(m.tallies)
   const moved = order.some((n, i) => n !== m.order[i])
   if (moved) {
     const newLead = order[0] !== m.order[0]
@@ -157,22 +178,22 @@ async function play(a: Act<S>, k: number, m: Mirror) {
   await a.wait(1300)
 }
 
-// The next rep's card comes in; their row shows they're on a call
+// The next rep's card comes in
 async function next(a: Act<S>, k: number, clock: Clock) {
   await a.set({ card: -1 })
   await a.wait(380)
   await a.snap({ line: 0, call: 'talk' })
-  await a.set((s) => ({ card: k, clock, tags: { ...s.tags, [CALLS[k].rep]: 'call' } }))
+  await a.set({ card: k, clock })
 }
 
 async function script(a: Act<S>) {
-  const m: Mirror = { scores: { ...SCORES }, order: byScore(SCORES) }
+  const m: Mirror = { tallies: TALLIES, order: byPoints(TALLIES) }
   await play(a, 0, m)
   await next(a, 1, 't2')
   await play(a, 1, m)
   await next(a, 2, 't1')
   await play(a, 2, m)
-  // Time's up: the card leaves, the board names the winner
+  // Time's up: the card leaves, the board shows the final standings
   a.mark('over')
   await a.set({ card: -1, clock: 'up', over: true })
   await a.wait(2400)
@@ -181,60 +202,82 @@ async function script(a: Act<S>) {
   a.mark('fresh')
   await a.set({ clear: true, over: false, clock: 't3', card: 0, line: 0, call: 'talk' })
   await a.wait(380)
-  await a.snap({ scores: START.scores, tags: START.tags, order: START.order, crown: true, chip: false })
+  await a.snap({ tallies: START.tallies, order: START.order, crown: true, chip: false })
   await a.set({ clear: false })
   await a.wait(300)
 }
 
-const FACE: Record<Tag, Face> = { closed: 'happy', hung: 'sad', call: 'thinking' }
-const TAG: Record<Tag, string> = { closed: 'Closed', call: 'On a call', hung: 'Hung up' }
-const CLOCK: Record<Clock, string> = { t3: '3 min left', t2: '2 min left', t1: '1 min left', up: "Time's up" }
+const CLOCK: Record<Clock, string> = { t3: '03:12', t2: '02:05', t1: '00:48', up: '00:00' }
+const PODIUM = 3
 
-function Blob({ name, face, className }: { name: Name; face: Face; className?: string }) {
+// The app's crown (src/09d-board.jsx)
+function Crown() {
   return (
-    <span className={'ld-av ' + (className ?? '')}>
-      {(['idle', 'happy', 'sad', 'thinking'] as Face[]).map((f) => (
-        <span key={f} className="ld-face" data-on={f === face || undefined} dangerouslySetInnerHTML={{ __html: BLOBS[name][f] }} />
-      ))}
-    </span>
+    <svg width="30" height="23" viewBox="0 0 32 24" aria-hidden>
+      <path d="M2 7l7 6 7-11 7 11 7-6-3 15H5z" fill="#F5C542" stroke="#B8860B" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="2" cy="7" r="2" fill="#F5C542" />
+      <circle cx="16" cy="2" r="2" fill="#F5C542" />
+      <circle cx="30" cy="7" r="2" fill="#F5C542" />
+    </svg>
   )
 }
 
+const Robot = ({ name, className }: { name: Name; className?: string }) => (
+  <img className={'ld-robot ' + (className ?? '')} src={ROBOT[name]} alt="" width={56} height={56} />
+)
+
+const tallyWords = (t: Tally) => `${t.won} closed · ${t.calls} ${t.calls === 1 ? 'call' : 'calls'}`
+
 function Board({ s, compact }: { s: S; compact: boolean }) {
   return (
-    <div className="ld-scene" data-on>
+    <div className="ld-scene">
       <div className="ld-head">
         <div className="ld-title">
-          <States value={s.over ? 'over' : 'live'} align="start" states={{ live: 'Live leaderboard', over: compact ? `${WINNER} wins` : `Challenge over · ${WINNER} wins` }} />
+          <span className="ld-label">
+            <i className="ld-dot" data-off={s.over || undefined} />
+            <States value={s.over ? 'over' : 'live'} align="start" states={{ live: 'Live leaderboard', over: 'Final standings' }} />
+          </span>
+          <b>Full call</b>
         </div>
-        <span className="ld-round" data-up={s.clock === 'up' || undefined}>
+        <span className="ld-clock">
           <States value={s.clock} states={CLOCK} />
+        </span>
+        <span className="ld-join">
+          {!compact && <span>Join with code</span>}
+          <b>482 193</b>
         </span>
       </div>
       <div className="ld-list" role="list" data-clear={s.clear || undefined}>
-        <span className="ld-crown" data-on={s.crown || undefined} aria-hidden>
-          <CrownSimple weight="fill" size={22} />
+        <span className="ld-crown" data-on={s.crown || undefined}>
+          <Crown />
         </span>
-        {/* The ranks belong to the slots, not the people: the rows slide past them */}
-        {[1, 2, 3, 4].map((n) => (
-          <span key={n} className="ld-pos" data-lead={n === 1 || undefined} style={{ ['--rank' as string]: n - 1 }} aria-hidden>
+        {/* The steps belong to the places, not the people: the players slide over them */}
+        {[1, 2, 3].map((n) => (
+          <span key={n} className="ld-step" data-place={n} aria-hidden>
             {n}
           </span>
         ))}
         {NAMES.map((n) => {
-          const rank = s.order.indexOf(n)
-          const tag = s.tags[n]
-          return (
-            <div role="listitem" key={n} className="ld-row" data-rank={rank} data-lead={rank === 0 || undefined} data-win={(s.over && rank === 0) || undefined} style={{ ['--rank' as string]: rank }}>
-              <span className="ld-slot" />
-              <Blob name={n} face={s.over && rank === 0 ? 'happy' : FACE[tag]} />
+          const place = s.order.indexOf(n) + 1
+          const t = s.tallies[n]
+          const points = (
+            <span className="ld-points" data-target={`score-${n}`}>
+              <Count value={t.points} duration={800} />
+            </span>
+          )
+          return place <= PODIUM ? (
+            <div role="listitem" key={n} className="ld-spot" data-place={place}>
+              <Robot name={n} />
               <span className="ld-name">{n}</span>
-              <span className="ld-tag" data-t={tag}>
-                <States value={tag} states={TAG} />
-              </span>
-              <span className="ld-score" data-target={`score-${n}`}>
-                <Count value={s.scores[n]} duration={800} />
-              </span>
+              {points}
+            </div>
+          ) : (
+            <div role="listitem" key={n} className="ld-row" data-place={place}>
+              <span className="ld-pos">{place}</span>
+              <Robot name={n} />
+              <span className="ld-name">{n}</span>
+              <span className="ld-meta">{tallyWords(t)}</span>
+              {points}
             </div>
           )
         })}
@@ -252,10 +295,13 @@ function CallCard({ k, s }: { k: number; s: S }) {
   return (
     <section className="ld-call" data-in={on || undefined} aria-hidden={!on || undefined}>
       <div className="ld-call__who">
-        <img className="ld-photo" src={c.customer.img} alt="" width={36} height={36} />
+        <img className="ld-photo" src={c.customer.img} alt="" width={44} height={44} />
         <span className="ld-call__lines">
-          <span className="ld-call__name">{c.customer.name}</span>
-          <span className="ld-call__role">AI customer · {c.customer.role}</span>
+          <span className="ld-call__name">
+            {c.customer.name}
+            <span className="ld-ai">AI customer</span>
+          </span>
+          <span className="ld-call__role">{c.customer.business}</span>
         </span>
       </div>
       <div className="ld-quote">
@@ -263,11 +309,12 @@ function CallCard({ k, s }: { k: number; s: S }) {
         <States value={line === 0 ? 'a' : 'b'} align="start" states={{ a: '“' + c.lines[0] + '”', b: '“' + c.lines[1] + '”' }} />
       </div>
       <div className="ld-call__foot">
-        <Blob name={c.rep} face={call === 'closed' ? 'happy' : call === 'hung' ? 'sad' : 'thinking'} className="ld-av--s" />
+        <Robot name={c.rep} className="ld-robot--s" />
         <span className="ld-call__rep">{c.rep}</span>
         <span className="ld-status" data-state={call}>
           <States
             value={call}
+            align="start"
             states={{
               talk: (
                 <span className="ld-status__in">
@@ -275,10 +322,10 @@ function CallCard({ k, s }: { k: number; s: S }) {
                   On the call
                 </span>
               ),
-              closed: (
+              won: (
                 <span className="ld-status__in">
                   <Check weight="bold" size={12} />
-                  Deal closed
+                  Won
                 </span>
               ),
               hung: (
@@ -290,9 +337,15 @@ function CallCard({ k, s }: { k: number; s: S }) {
             }}
           />
         </span>
-        {c.points > 0 && (
+        <span className="ld-call__score">
+          <b>
+            <Count value={call === 'talk' ? c.before : c.score} duration={500} />
+          </b>
+          /100
+        </span>
+        {c.score > 0 && (
           <span className="ld-chip ld-chip--held" data-target={`chip-${k}`} data-on={(on && s.chip) || undefined}>
-            +{c.points}
+            +{c.score}
           </span>
         )}
       </div>
@@ -304,9 +357,9 @@ export default function LeadishHero() {
   return (
     <Stage<S>
       width={880}
-      height={440}
-      compact={{ below: 640, width: 358, height: 528 }}
-      theme="dark"
+      height={500}
+      compact={{ below: 640, width: 358, height: 592 }}
+      theme="light"
       fill
       initial={START}
       poster={POSTER}
@@ -316,17 +369,15 @@ export default function LeadishHero() {
       {(s, _rect, layout) => (
         <>
           <Ribbon compact={layout === 'compact'} />
-          <Window url="play.leadish.app/challenge/4821" className="ld-window" sidebarWidth={156} sidebar={layout === 'compact' ? undefined : <Side />}>
-            <div className="ld-scenes">
-              <Board s={s} compact={layout === 'compact'} />
-            </div>
+          <Window url="play.leadish.app/board/482193" className="ld-window">
+            <Board s={s} compact={layout === 'compact'} />
           </Window>
           {CALLS.map((_, k) => (
             <CallCard key={k} k={k} s={s} />
           ))}
           {s.fly && (
             <Fly from={s.fly.from} to={s.fly.to} go={s.fly.go} held duration={900}>
-              <span className="ld-chip ld-chip--fly">+{CALLS[s.fly.k].points}</span>
+              <span className="ld-chip ld-chip--fly">+{CALLS[s.fly.k].score}</span>
             </Fly>
           )}
         </>
@@ -343,7 +394,7 @@ const RIBBON = {
   // The phone footer's path (viewBox 0 0 400 200), as is
   compact: { box: '0 0 400 200', w: 26, d: 'M-60 178 C 40 138, 110 204, 200 170 S 330 128, 460 156' },
   // The same wave at 2.2x for the 880-wide stage
-  wide: { box: '0 0 880 440', w: 57, d: 'M-132 392 C 88 304, 242 449, 440 374 S 726 282, 1012 343' },
+  wide: { box: '0 -60 880 500', w: 57, d: 'M-132 392 C 88 304, 242 449, 440 374 S 726 282, 1012 343' },
 }
 
 function Ribbon({ compact }: { compact: boolean }) {
@@ -352,19 +403,5 @@ function Ribbon({ compact }: { compact: boolean }) {
     <svg className="ld-ribbon" data-l={compact ? 'c' : 'w'} viewBox={r.box} aria-hidden>
       <path d={r.d} pathLength={1} strokeWidth={r.w} />
     </svg>
-  )
-}
-
-function Side() {
-  return (
-    <div className="ld-side">
-      <span className="ld-brand">Leadish</span>
-      {[52, 64, 44, 58].map((w, i) => (
-        <div key={i} className="ld-nav" data-on={i === 0 || undefined}>
-          <Bar w={10} h={10} r={3} tone={i === 0 ? 4 : 2} />
-          <Bar w={w} h={5} tone={i === 0 ? 4 : 2} />
-        </div>
-      ))}
-    </div>
   )
 }

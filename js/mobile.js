@@ -42,12 +42,7 @@
   var player = document.getElementById('mPlayer'), scrub = document.getElementById('mScrub');
   if (player && scrub) {
     var BARS = 30, playing = null, pos = 0;
-    for (var i = 0; i < BARS; i++) {
-      var b = document.createElement('i');
-      var h = 28 + Math.abs(Math.sin((i + 1) * 2 * 0.73) * 58) + ((i * 7) % 14);
-      b.style.setProperty('--h', Math.min(100, h).toFixed(0) + '%');
-      scrub.appendChild(b);
-    }
+    for (var i = 0; i < BARS; i++) scrub.appendChild(document.createElement('i'));
     var bars = scrub.querySelectorAll('i');
     function paint(n) { pos = n; for (var k = 0; k < bars.length; k++) bars[k].classList.toggle('on', k < n); }
     function stop() { clearInterval(playing); playing = null; player.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play recording'); }

@@ -220,10 +220,11 @@ def render(p):
 <meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta property="og:site_name" content="Leadish">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
-<link rel="stylesheet" href="/css/pages.css">{stage_css}
+<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/app.css">{stage_css}
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {schema(p)}
