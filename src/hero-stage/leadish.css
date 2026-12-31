@@ -11,6 +11,7 @@
     --ld-green-text: #087547;
     --ld-green-soft: rgba(32, 184, 120, 0.16);
     --ld-blue: #2f6be0;
+    --ld-purple: #7654d6;
     --ld-blue-text: #2457c5;
     --ld-blue-soft: rgba(47, 107, 224, 0.14);
     --ld-gold: #7d5c00;
@@ -39,7 +40,9 @@
     --ld-travel: cubic-bezier(0.45, 0, 0.1, 1);
     overflow: hidden;
     border-radius: 28px;
-    background: var(--ld-blue);
+    /* The stage keeps its own purple, and its ribbon its green, as before the refresh (the CTO, 2026-12-31: "bring back the
+       previous colors here for just the background and the swooshing line"). Everything on it is the app's own look. */
+    background: var(--ld-purple);
     font: 12px/1.4 var(--ss-font);
     color: var(--ld-ink);
   }
@@ -321,6 +324,9 @@
     height: 44px;
     border-radius: 50%;
     object-fit: contain;
+    /* The drawing fills its file edge to edge, so a round frame cut the hat and the brows ("always zoomed in"): room around it */
+    box-sizing: border-box;
+    padding: 5px;
     background: #f4f4f8;
     box-shadow: 0 0 0 2px #8db2f5, 0 0 0 6px var(--ld-blue-soft);
   }

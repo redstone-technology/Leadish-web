@@ -102,7 +102,7 @@
 .scrub i.on { background: var(--text); opacity: .75; }
 
 /* The AI customer's face, in the blue ring the call gives it */
-.buyer { flex: none; display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: contain; background: var(--chip); box-shadow: 0 0 0 2px #8DB2F5, 0 0 0 5px var(--ai-soft); }
+.buyer { flex: none; display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: contain; box-sizing: border-box; padding: 5px; background: var(--chip); box-shadow: 0 0 0 2px #8DB2F5, 0 0 0 5px var(--ai-soft); }
 
 @media (max-width: 1080px) and (min-width: 901px) { .res { display: none; } }
 

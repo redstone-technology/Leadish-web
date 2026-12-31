@@ -181,7 +181,7 @@ a.card .card__go { display: inline-block; margin-top: 14px; font-size: 14px; fon
 .u-card { background: #F1F1F5; }
 .u-ai { display: inline-block; margin-inline-start: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: var(--ai); background: var(--ai-soft); white-space: nowrap; }
 .u-cust { gap: 14px; padding: 4px 0 0 4px; margin-bottom: 14px; }
-.u-cust img.buyer { background: var(--chip); object-fit: contain; }
+.u-cust img.buyer { background: var(--chip); object-fit: contain; box-sizing: border-box; padding: 5px; }
 .u-rep { display: inline-flex; align-items: center; gap: 9px; }
 .u-rep .robot { width: 28px; height: 28px; }
 .u-card:has(.u-tries) { display: flex; flex-direction: column; }
